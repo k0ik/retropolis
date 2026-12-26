@@ -1,4 +1,5 @@
 import type { LoadedClip } from './clip';
+import { renderDrum } from './drums';
 import { FilmStore } from './film';
 import { makeWay } from './limit';
 import type { Screen } from './screen';
@@ -21,6 +22,8 @@ export class Player {
   onDone?: (voice: Voice) => void;
   private films = new FilmStore();
   private out: GainNode;
+  private drums = new Map<string, AudioBuffer>();
+  private strikes = new Set<AudioBufferSourceNode>();
 
   constructor(ctx: AudioContext, screen: Screen) {
     this.ctx = ctx;
@@ -45,6 +48,29 @@ export class Player {
     return voice;
   }
 
+  /** Play a synthesised drum. It has no picture, so it doesn't count towards the voice limit. */
+  strike(drum: string, when: number, level = 1): void {
+    const { ctx } = this;
+    let buffer = this.drums.get(drum);
+    if (!buffer) {
+      const samples = renderDrum(drum, ctx.sampleRate);
+      buffer = ctx.createBuffer(1, samples.length, ctx.sampleRate);
+      buffer.copyToChannel(samples, 0);
+      this.drums.set(drum, buffer);
+    }
+    const source = ctx.createBufferSource();
+    const gain = ctx.createGain();
+    source.buffer = buffer;
+    gain.gain.value = level;
+    source.connect(gain).connect(this.out);
+    source.onended = () => {
+      this.strikes.delete(source);
+      gain.disconnect();
+    };
+    this.strikes.add(source);
+    source.start(when);
+  }
+
   async pause(): Promise<void> {
     for (const v of this.voices) v.hold(true);
     await this.ctx.suspend();
@@ -58,6 +84,7 @@ export class Player {
   /** Fade out everything, including hits that haven't started. */
   stop(): void {
     for (const v of this.voices) v.cut(this.ctx.currentTime);
+    for (const s of this.strikes) s.stop();
   }
 
   /** Clear away finished voices. Also call this from a timer, as frames stop in a hidden tab. */

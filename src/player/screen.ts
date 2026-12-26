@@ -14,18 +14,16 @@ void main() {
 }`;
 
 // Stretch the clip's own black down to true black, so its frame disappears when blended.
-// Colour is kept: most clips are black and white, but not all.
+// Colour footage is shown in black and white like the rest.
 const FRAGMENT = `
 precision mediump float;
 uniform sampler2D film;
 uniform float black;
 uniform float brightness;
-uniform float mono;
 varying vec2 uv;
 void main() {
-  vec3 colour = texture2D(film, uv).rgb;
-  colour = mix(colour, vec3(dot(colour, vec3(0.299, 0.587, 0.114))), mono);
-  gl_FragColor = vec4(clamp((colour - black) / (1.0 - black), 0.0, 1.0) * brightness, 1.0);
+  float grey = dot(texture2D(film, uv).rgb, vec3(0.299, 0.587, 0.114));
+  gl_FragColor = vec4(vec3(clamp((grey - black) / (1.0 - black), 0.0, 1.0) * brightness), 1.0);
 }`;
 
 /** The brightest a clip's black is taken to be. Above this it is a pale picture, not faded film. */
@@ -37,10 +35,8 @@ export class Screen {
   blend: Blend = 'screen';
   /** Whether to pull each clip's greyish black down to true black. */
   deepBlack = true;
-  /** Whether to drain the colour from colour clips. */
-  mono = false;
   private gl: WebGLRenderingContext;
-  private uniforms!: Record<'centre' | 'halfSize' | 'black' | 'brightness' | 'mono', WebGLUniformLocation | null>;
+  private uniforms!: Record<'centre' | 'halfSize' | 'black' | 'brightness', WebGLUniformLocation | null>;
   private textures = new WeakMap<HTMLVideoElement, WebGLTexture>();
 
   constructor(canvas: HTMLCanvasElement) {
@@ -82,7 +78,6 @@ export class Screen {
       gl.uniform2f(this.uniforms.centre, p.x, p.y);
       gl.uniform2f(this.uniforms.halfSize, p.halfWidth, p.halfHeight);
       gl.uniform1f(this.uniforms.black, this.deepBlack ? Math.min(measured.black, PALEST_BLACK) : 0);
-      gl.uniform1f(this.uniforms.mono, this.mono ? 1 : 0);
       gl.uniform1f(this.uniforms.brightness, brightness);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
@@ -107,7 +102,7 @@ export class Screen {
     }
     gl.useProgram(program);
     const at = (name: string) => gl.getUniformLocation(program, name);
-    this.uniforms = { centre: at('centre'), halfSize: at('halfSize'), black: at('black'), brightness: at('brightness'), mono: at('mono') };
+    this.uniforms = { centre: at('centre'), halfSize: at('halfSize'), black: at('black'), brightness: at('brightness') };
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     const corner = gl.getAttribLocation(program, 'corner');

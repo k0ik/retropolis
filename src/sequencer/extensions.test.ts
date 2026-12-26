@@ -183,6 +183,38 @@ describe('swing', () => {
   });
 });
 
+describe('held patterns', () => {
+  const held = (extra: Partial<ChannelDef> = {}): Song =>
+    songOf([{
+      name: 'n',
+      hold: true,
+      varyEveryBars: 4,
+      slots: [0, 2, 4, 6, 8, 10, 12, 14].map((step) => ({ step, pool: ['a', 'b', 'c'], chance: 0.5, varyChance: 0.3 })),
+      ...extra,
+    }]);
+  const bars = (fires: Fire[], count: number) =>
+    Array.from({ length: count }, (_, b) => fires.filter((f) => barOf(f) === b).map((f) => `${stepOf(f)}${f.clip}`).join(' '));
+
+  it('repeat exactly between variation points, and change at some of them', () => {
+    const played = bars(run(held(), 64).fires, 64);
+    played.forEach((bar, b) => expect(bar).toBe(played[b - (b % 4)]));
+    expect(new Set(played).size).toBeGreaterThan(4);
+  });
+
+  it('open differently from run to run', () => {
+    expect(new Set([1, 2, 3, 4, 5].map((seed) => bars(run(held(), 1, {}, seed).fires, 1)[0])).size).toBeGreaterThan(3);
+  });
+});
+
+describe('muted channels', () => {
+  it('make no sound, and leave the rest of the run as if they were not there', () => {
+    const other: ChannelDef = { name: 'o', slots: [{ step: 0, pool: ['x', 'y'], chance: 0.5 }] };
+    const muted: ChannelDef = { name: 'm', mute: true, slots: [{ step: 0, pool: ['a', 'b'], chance: 0.5 }], random: { pool: ['a'], chancePerBar: 0.5 } };
+    const strip = (fires: Fire[]) => fires.map((f) => [f.time, f.channel, f.clip]);
+    expect(strip(run(songOf([muted, other]), 50).fires)).toEqual(strip(run(songOf([other]), 50).fires));
+  });
+});
+
 describe('the sketch song from DESIGN.md', () => {
   const song = sketch as Song;
   const lengths: Record<string, number> = { perc: 1.5, note: 1.2, vocal: 2, sting: 3, fx: 1 };

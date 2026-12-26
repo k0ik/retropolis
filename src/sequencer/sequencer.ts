@@ -15,6 +15,8 @@ interface SlotState {
   chance: number;
   gain: number;
   current: string | null;
+  /** On a channel that holds: whether the slot sounds until it next varies. */
+  sounding: boolean;
 }
 
 interface FillState extends SlotState {
@@ -119,7 +121,7 @@ export class Sequencer {
     this.rng = opts.rng ?? Math.random;
     this.stepDuration = 60 / song.bpm / 4; // a step is a sixteenth note
     this.barDuration = this.stepDuration * STEPS_PER_BAR;
-    this.channels = song.channels.map((def, index) => this.buildChannel(def, index));
+    this.channels = song.channels.flatMap((def, index) => (def.mute ? [] : [this.buildChannel(def, index)]));
     this.checkSong();
   }
 
@@ -187,6 +189,7 @@ export class Sequencer {
         chance: s.chance ?? 1,
         gain: s.gain ?? 1,
         current: pool[0]?.clip ?? null,
+        sounding: true,
       };
       const steps = s.fillEvery === undefined ? patternSteps : STEPS_PER_BAR;
       if (s.step < 0 || s.step >= steps) {
@@ -264,6 +267,7 @@ export class Sequencer {
       this.enterSection(sections[this.section], bar, time);
     }
     if (bar > 0) this.vary(bar, time);
+    else this.drawHeld();
     this.planDrops(time);
   }
 
@@ -308,7 +312,7 @@ export class Sequencer {
   }
 
   private fireSlot(ch: ChannelState, slot: SlotState, time: number, oldest: number): boolean {
-    if (slot.current === null || !this.roll(slot.chance)) return false;
+    if (slot.current === null || !(ch.def.hold ? slot.sounding : this.roll(slot.chance))) return false;
     return this.hit(ch, slot.index, slot.current, slot.gain, time, oldest);
   }
 
@@ -329,11 +333,23 @@ export class Sequencer {
     return true;
   }
 
+  /** Choose the opening pattern of every channel that holds. */
+  private drawHeld(): void {
+    for (const ch of this.channels) {
+      if (!ch.def.hold) continue;
+      for (const slot of ch.slots) {
+        slot.current = this.pick(slot.pool) ?? null;
+        slot.sounding = this.roll(slot.chance);
+      }
+    }
+  }
+
   private vary(bar: number, time: number): void {
     for (const ch of this.channels) {
       if (bar % ch.varyEveryBars !== 0) continue;
       for (const slot of ch.slots) {
         if (this.rng() >= slot.varyChance) continue;
+        if (ch.def.hold) slot.sounding = this.roll(slot.chance);
         const next = this.pick(slot.pool, slot.current);
         if (next === undefined) continue;
         const from = slot.current;
@@ -350,8 +366,8 @@ export class Sequencer {
     return this.rng() < chance;
   }
 
-  /** Weighted pick from a pool, never the clip just played. undefined if there is no alternative. */
-  private pick(pool: Choice[], current: string | null): string | null | undefined {
+  /** Weighted pick from a pool, never the clip just played, if given. undefined if there is no alternative. */
+  private pick(pool: Choice[], current?: string | null): string | null | undefined {
     const options = pool.filter((c) => c.clip !== current && c.weight > 0);
     const total = options.reduce((s, c) => s + c.weight, 0);
     if (!options.length || total <= 0) return undefined;

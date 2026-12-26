@@ -1,4 +1,4 @@
-import { clipLength, heardTime, NOTICE, type LoadedClip, type Player, type Voice } from './player';
+import { clipLength, DRUMS, drumLength, heardTime, NOTICE, type LoadedClip, type Player, type Voice } from './player';
 import { mulberry32, Sequencer, type SeqEvent, type Song } from './sequencer';
 
 type SectionStart = Extract<SeqEvent, { type: 'section' }>;
@@ -16,12 +16,14 @@ export class SongPlayer {
     this.seed = seed;
     this.seq = new Sequencer(song, {
       rng: mulberry32(seed),
-      knownClips: new Set(library.keys()),
-      clipLength: (id) => clipLength(library.get(id)!.clip),
+      knownClips: new Set([...library.keys(), ...DRUMS]),
+      clipLength: (id) => (DRUMS.includes(id) ? drumLength(id) : clipLength(library.get(id)!.clip)),
       onFire: (e) => {
         const channel = song.channels[e.channelIndex];
+        const level = (channel.gain ?? 1) * e.gain;
+        if (DRUMS.includes(e.clip)) return player.strike(e.clip, e.time, level);
         if (channel.choke) this.lastVoice.get(e.channelIndex)?.cut(e.time);
-        const voice = player.fire(library.get(e.clip)!, e.time, (channel.gain ?? 1) * e.gain);
+        const voice = player.fire(library.get(e.clip)!, e.time, level);
         this.lastVoice.set(e.channelIndex, voice);
       },
       onSection: (e) => this.sections.push(e),

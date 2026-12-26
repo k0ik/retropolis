@@ -13,7 +13,7 @@ export interface SlotDef {
   pool: PoolEntry[];
   /** Chance (0–1) that the slot swaps clip at each variation point. Default 0.5. */
   varyChance?: number;
-  /** Chance (0–1) that the slot sounds each time it comes round. Default 1. */
+  /** Chance (0–1) that the slot sounds each time it comes round, or, if the channel holds, until it next varies. Default 1. */
   chance?: number;
   /** Volume of this slot's hits, multiplied by the channel's gain. Default 1. */
   gain?: number;
@@ -52,6 +52,14 @@ export interface ChannelDef {
    * channel listed first in the song goes first.
    */
   group?: string;
+  /**
+   * Repeat the same pattern until a slot swaps. Each slot draws its clip, and
+   * whether it sounds at all, when the song starts, then draws both again only
+   * when it varies. Default false: `chance` is rolled every time round.
+   */
+  hold?: boolean;
+  /** Leave the channel out altogether, while keeping it in the song. Default false. */
+  mute?: boolean;
   /** Off-grid drops, as well as any slots. */
   random?: RandomDef;
 }
