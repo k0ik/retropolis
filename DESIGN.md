@@ -84,7 +84,7 @@ The clips aren't tuned or tempo-matched, so the music can't lean on harmony. It 
 
 **Kick and snare: the beat.** Kirk's pattern, in eighths: `k & s & k k s &`. That is kick on 1, 3 and the "and" of 3, and snare on 2 and 4. It never varies. The two sounds are synthesised in `src/player/drums.ts` and have no picture. They stand in until there is footage of modern-sounding drums.
 
-**Cork pops and car crashes (perc): the colour on the beat.** These play over the kick and snare, on held loops like the melody. The cork pops off the beat, in the gaps Kirk's pattern leaves: usually the "and" of 4, sometimes the "and" of 2, over two bars. The car crashes mark the start of every four bars, and often beat 4 at the end with the snare. The interlude drops them with the drums. `perc-crash-car-two` skips 0.02 s to reach its hit.
+**Cork pops and car crashes (perc): the colour on the beat.** These play over the kick and snare, on held loops like the melody. The cork pops off the beat, in the gaps Kirk's pattern leaves: usually the "and" of 4, sometimes the "and" of 2, over two bars. It is a guest, not a fixture: Kirk found it ever-present, so whole sections now go without it, and it plays in about a third of the song. The car crashes mark the start of every four bars, and often beat 4 at the end with the snare. The interlude drops both with the drums. `perc-crash-car-two` skips 0.02 s to reach its hit.
 
 **Older percussion clips: muted for now.** Kirk found the endless kettles more rowing crew than breakbeat. Their channels are still in the song with `mute` on: kettle, echoes, door, crash and snare roll. Muted clips aren't downloaded.
 
@@ -106,11 +106,11 @@ The clips aren't tuned or tempo-matched, so the music can't lean on harmony. It 
 
 | Section | Bars | What plays |
 | --- | --- | --- |
-| Leader | 8 | Kick, snare, cork pops, horns and scratches |
-| Titles | 8 | Car crashes and answers join |
-| Feature | 16 | Everything |
+| Leader | 8 | Kick, snare, horns and scratches |
+| Titles | 8 | Car crashes and answers join, and perhaps cork pops |
+| Feature | 16 | Everything, but cork pops only half the time |
 | Interlude | 8 | No drums, and perhaps no horns |
-| Climax | 16 | Everything |
+| Climax | 16 | Everything, and more often than not cork pops |
 | Reel change | 8 | No stings, and perhaps no voices |
 
 At 112 bpm that is 64 bars, or about 2 minutes 17 seconds.
@@ -227,7 +227,7 @@ In headless Chromium at 60 Hz, every frame on screen was within about 45 ms of i
 
 **Voice limit.** At most 4 clips at once. A fifth removes the oldest clip that has passed its `fadeStart`, or the oldest of all if none has. Removal is a very short fade of sound and picture, so it doesn't click. The same short fade finishes any clip whose `tail` is above 0.
 
-In simulated runs of the first song, more than 4 clips are due about 3% of the time. The screen is black 5% of the time and shows one clip 25%, two 36%, three 23% and four or more 11%.
+In simulated runs of the first song, more than 4 clips are due about 1% of the time. The screen is black 9% of the time and shows one clip 30%, two 35%, three 19% and four or more 7%.
 
 **The page.** A title card waits for a press, then there is nothing but film. Moving the mouse or tapping brings up pause, new run and full screen for a few seconds. Keys: space, R and F. The seed is in the address, so a run can be kept or shared.
 
