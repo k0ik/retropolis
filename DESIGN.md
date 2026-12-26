@@ -84,7 +84,9 @@ The clips aren't tuned or tempo-matched, so the music can't lean on harmony. It 
 
 **Kick and snare: the beat.** Kirk's pattern, in eighths: `k & s & k k s &`. That is kick on 1, 3 and the "and" of 3, and snare on 2 and 4. It never varies. The two sounds are synthesised in `src/player/drums.ts` and have no picture. They stand in until there is footage of modern-sounding drums.
 
-**Percussion clips: muted for now.** Kirk found the endless kettles more rowing crew than breakbeat. All the percussion channels are still in the song with `mute` on: kettle, echoes, door, crash and snare roll. Muted clips aren't downloaded.
+**Cork pops and car crashes (perc): the colour on the beat.** These play over the kick and snare, on held loops like the melody. The cork pops off the beat, in the gaps Kirk's pattern leaves: usually the "and" of 4, sometimes the "and" of 2, over two bars. The car crashes mark the start of every four bars, and often beat 4 at the end with the snare. The interlude drops them with the drums. `perc-crash-car-two` skips 0.02 s to reach its hit.
+
+**Older percussion clips: muted for now.** Kirk found the endless kettles more rowing crew than breakbeat. Their channels are still in the song with `mute` on: kettle, echoes, door, crash and snare roll. Muted clips aren't downloaded.
 
 - The kettles are quarter notes with rolls as fills, and quieter echoes on the off-beats.
 - The door slams on beat 4. Its `adjust.onset` skips a 0.15 s creak.
@@ -104,8 +106,8 @@ The clips aren't tuned or tempo-matched, so the music can't lean on harmony. It 
 
 | Section | Bars | What plays |
 | --- | --- | --- |
-| Leader | 8 | Kick, snare, horns and scratches |
-| Titles | 8 | Answers join |
+| Leader | 8 | Kick, snare, cork pops, horns and scratches |
+| Titles | 8 | Car crashes and answers join |
 | Feature | 16 | Everything |
 | Interlude | 8 | No drums, and perhaps no horns |
 | Climax | 16 | Everything |
@@ -225,7 +227,7 @@ In headless Chromium at 60 Hz, every frame on screen was within about 45 ms of i
 
 **Voice limit.** At most 4 clips at once. A fifth removes the oldest clip that has passed its `fadeStart`, or the oldest of all if none has. Removal is a very short fade of sound and picture, so it doesn't click. The same short fade finishes any clip whose `tail` is above 0.
 
-In simulated runs of the first song, more than 4 clips are never due. The screen is black 8% of the time and shows one clip 34%, two 42%, three 15% and four 2%. It is emptier than before because the drums have no picture.
+In simulated runs of the first song, more than 4 clips are due about 3% of the time. The screen is black 5% of the time and shows one clip 25%, two 36%, three 23% and four or more 11%.
 
 **The page.** A title card waits for a press, then there is nothing but film. Moving the mouse or tapping brings up pause, new run and full screen for a few seconds. Keys: space, R and F. The seed is in the address, so a run can be kept or shared.
 
@@ -253,8 +255,8 @@ Later, perhaps: per-clip pitch shift, more songs, recording a run to video.
 - [x] **Should kettle hits ring over each other, or cut each other off?** Ring, if they come back. They are muted for now.
 - [x] **Is one clip on screen at a time enough?** No. Kirk found it sparse, so the song is faster and denser. Fading the picture more slowly than the sound is still untried.
 - [x] **Can a pool name a whole category?** Yes, as `"note:*"`.
-- [x] **How much footage can one page hold?** Video elements no longer limit it. Every clip the song uses is still downloaded at the start, about 13 MB for 35, so a much larger library should load in the background.
+- [x] **How much footage can one page hold?** Video elements no longer limit it. Every clip the song uses is still downloaded at the start, about 16 MB for 41, so a much larger library should load in the background.
 - [ ] **Screen or lighten?** Screen for now.
 - [ ] **Should the title card have more of a silent-film look?** It is plain type for now.
-- [x] **Where are the clips from?** They all come from the Prelinger Archives on the Internet Archive, marked Public Domain there (Kirk, December 2026). Which film each came from isn't recorded.
+- [x] **Where are the clips from?** The first 43 come from the Prelinger Archives on the Internet Archive, marked Public Domain there (Kirk, December 2026). Which film each came from isn't recorded. Seven more, added on 26 December, are blank until Kirk confirms them.
 - [ ] **Where will it live?** A `workers.dev` address, or a domain of its own?

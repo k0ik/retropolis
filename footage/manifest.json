@@ -26,6 +26,31 @@
       "adjust": {}
     },
     {
+      "id": "note-beer-chord",
+      "file": "note - beer chord.mp4",
+      "category": "note",
+      "source": {
+        "collection": "",
+        "title": "",
+        "url": "",
+        "licence": ""
+      },
+      "measured": {
+        "duration": 0.32,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0,
+        "fadeStart": 0.23,
+        "end": 0.3,
+        "loudness": -30,
+        "peak": -15.8,
+        "black": 0.098,
+        "tail": 0.033
+      },
+      "adjust": {}
+    },
+    {
       "id": "note-horn-1",
       "file": "note - horn 1.mp4",
       "category": "note",
@@ -124,6 +149,83 @@
         "tail": 0.039
       },
       "adjust": {}
+    },
+    {
+      "id": "perc-cork-pop",
+      "file": "perc - cork pop.mp4",
+      "category": "perc",
+      "source": {
+        "collection": "",
+        "title": "",
+        "url": "",
+        "licence": ""
+      },
+      "measured": {
+        "duration": 0.917,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0,
+        "fadeStart": 0.82,
+        "end": 0.901,
+        "loudness": -33.1,
+        "peak": -15.8,
+        "black": 0.031,
+        "tail": 0.029
+      },
+      "adjust": {}
+    },
+    {
+      "id": "perc-crash-car",
+      "file": "perc - crash car.mp4",
+      "category": "perc",
+      "source": {
+        "collection": "",
+        "title": "",
+        "url": "",
+        "licence": ""
+      },
+      "measured": {
+        "duration": 0.853,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0,
+        "fadeStart": 0.567,
+        "end": 0.834,
+        "loudness": -28,
+        "peak": -16.2,
+        "black": 0.216,
+        "tail": 0.014
+      },
+      "adjust": {}
+    },
+    {
+      "id": "perc-crash-car-two",
+      "file": "perc - crash car two.mp4",
+      "category": "perc",
+      "source": {
+        "collection": "",
+        "title": "",
+        "url": "",
+        "licence": ""
+      },
+      "measured": {
+        "duration": 0.618,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0,
+        "fadeStart": 0.567,
+        "end": 0.601,
+        "loudness": -30.9,
+        "peak": -19.1,
+        "black": 0.141,
+        "tail": 0.253
+      },
+      "adjust": {
+        "onset": 0.02
+      }
     },
     {
       "id": "perc-door-slam",
@@ -401,6 +503,31 @@
         "peak": -10.5,
         "black": 0.11,
         "tail": 0.027
+      },
+      "adjust": {}
+    },
+    {
+      "id": "sting-bubble-up-horns",
+      "file": "sting - bubble up horns.mp4",
+      "category": "sting",
+      "source": {
+        "collection": "",
+        "title": "",
+        "url": "",
+        "licence": ""
+      },
+      "measured": {
+        "duration": 2.837,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0.04,
+        "fadeStart": 2.703,
+        "end": 2.836,
+        "loudness": -28.5,
+        "peak": -17.2,
+        "black": 0.459,
+        "tail": 0.073
       },
       "adjust": {}
     },
@@ -980,6 +1107,31 @@
       "adjust": {}
     },
     {
+      "id": "vocal-children-of-god-two",
+      "file": "vocal - children of god two.mp4",
+      "category": "vocal",
+      "source": {
+        "collection": "",
+        "title": "",
+        "url": "",
+        "licence": ""
+      },
+      "measured": {
+        "duration": 1.514,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0,
+        "fadeStart": 1.134,
+        "end": 1.502,
+        "loudness": -28.9,
+        "peak": -17.2,
+        "black": 0.212,
+        "tail": 0.012
+      },
+      "adjust": {}
+    },
+    {
       "id": "vocal-come-to-life",
       "file": "vocal - come to life.mp4",
       "category": "vocal",
@@ -1076,6 +1228,31 @@
         "peak": -7,
         "black": 0.145,
         "tail": 0
+      },
+      "adjust": {}
+    },
+    {
+      "id": "vocal-peculiar-fluid",
+      "file": "vocal - peculiar fluid.mp4",
+      "category": "vocal",
+      "source": {
+        "collection": "",
+        "title": "",
+        "url": "",
+        "licence": ""
+      },
+      "measured": {
+        "duration": 1.472,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0.015,
+        "fadeStart": 1.285,
+        "end": 1.468,
+        "loudness": -29,
+        "peak": -15.2,
+        "black": 0.141,
+        "tail": 0.038
       },
       "adjust": {}
     }
