@@ -1,11 +1,21 @@
-// Scaffold only: a black full-screen canvas. The clip player arrives in
-// phase 3 and the song in phase 4 (see DESIGN.md, "Phases").
-const canvas = document.getElementById('screen') as HTMLCanvasElement;
+import { startBench } from './bench';
+import { Player, Screen } from './player';
 
-function resize(): void {
-  canvas.width = Math.round(canvas.clientWidth * devicePixelRatio);
-  canvas.height = Math.round(canvas.clientHeight * devicePixelRatio);
-}
+const button = document.getElementById('start') as HTMLButtonElement;
+const hint = button.querySelector('.hint') as HTMLElement;
 
-window.addEventListener('resize', resize);
-resize();
+// Browsers only allow sound after a click or a tap.
+button.addEventListener('click', async () => {
+  button.disabled = true;
+  hint.textContent = 'Loading…';
+  try {
+    const ctx = new AudioContext({ latencyHint: 'interactive' });
+    await ctx.resume();
+    const player = new Player(ctx, new Screen(document.getElementById('screen') as HTMLCanvasElement));
+    await startBench(player);
+    button.remove();
+  } catch (error) {
+    console.error(error);
+    hint.textContent = `Something went wrong: ${error instanceof Error ? error.message : error}`;
+  }
+});

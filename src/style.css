@@ -3,6 +3,8 @@ body {
   margin: 0;
   height: 100%;
   background: #000;
+  color: #eee;
+  font: 15px/1.4 system-ui, sans-serif;
   overflow: hidden;
 }
 
@@ -10,4 +12,89 @@ body {
   display: block;
   width: 100vw;
   height: 100dvh;
+}
+
+#start {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 0.75rem;
+  border: 0;
+  background: #000;
+  color: #eee;
+  text-align: center;
+  cursor: pointer;
+}
+
+#start .title {
+  font: 400 clamp(2.5rem, 12vmin, 6rem) / 1 Georgia, 'Times New Roman', serif;
+}
+
+#start .hint {
+  font: 1rem system-ui, sans-serif;
+  color: #aaa;
+}
+
+#bench {
+  position: fixed;
+  inset: auto 0 0;
+  display: grid;
+  gap: 10px;
+  padding: 12px max(16px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-bottom));
+  background: rgb(0 0 0 / 0.75);
+}
+
+#bench[hidden] {
+  display: none;
+}
+
+#layers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 46rem;
+}
+
+#layers label {
+  display: grid;
+  gap: 4px;
+}
+
+#bench .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+/* 16px stops phones zooming in when a menu opens. */
+#bench select {
+  width: 100%;
+  padding: 7px 6px;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background: #161616;
+  color: inherit;
+  font: 16px system-ui, sans-serif;
+}
+
+#bench .row select {
+  width: auto;
+}
+
+#bench output {
+  color: #aaa;
+}
+
+@media (max-width: 40rem) {
+  #layers {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  #layers label {
+    grid-template-columns: 3.75rem minmax(0, 1fr);
+    align-items: center;
+  }
 }

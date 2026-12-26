@@ -3,11 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
     <title>Retropolis</title>
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
     <canvas id="screen"></canvas>
+    <button id="start" type="button">
+      <span class="title">Retropolis</span>
+      <span class="hint">Press to start. Sound on.</span>
+    </button>
+    <form id="bench" hidden>
+      <div id="layers"></div>
+      <div class="row">
+        <label>Blend
+          <select name="blend">
+            <option value="screen">Screen</option>
+            <option value="lighten">Lighten</option>
+          </select>
+        </label>
+        <label><input type="checkbox" name="deepBlack" checked /> Deepen blacks</label>
+        <label><input type="checkbox" name="metronome" /> Metronome</label>
+      </div>
+      <output name="sync">Measuring sync…</output>
+    </form>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
