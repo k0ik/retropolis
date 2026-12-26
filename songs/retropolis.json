@@ -22,14 +22,14 @@
       "gain": 0.45,
       "varyEveryBars": 2,
       "slots": [
-        { "step": 2, "pool": ["perc-kettle-3", "perc-kettle-1", "perc-kettle-2", "perc-kettle-4"], "varyChance": 0.6, "chance": 0.3 },
-        { "step": 6, "pool": ["perc-kettle-4", "perc-kettle-1", "perc-kettle-2", "perc-kettle-3"], "varyChance": 0.6, "chance": 0.6 },
-        { "step": 10, "pool": ["perc-kettle-1", "perc-kettle-2", "perc-kettle-3", "perc-kettle-4"], "varyChance": 0.6, "chance": 0.3 },
-        { "step": 14, "pool": ["perc-kettle-2", "perc-kettle-1", "perc-kettle-3", "perc-kettle-4"], "varyChance": 0.6, "chance": 0.6 },
+        { "step": 2, "pool": ["perc-kettle-3", "perc-kettle-1", "perc-kettle-2", "perc-kettle-4"], "varyChance": 0.6, "chance": 0.2 },
+        { "step": 6, "pool": ["perc-kettle-4", "perc-kettle-1", "perc-kettle-2", "perc-kettle-3"], "varyChance": 0.6, "chance": 0.45 },
+        { "step": 10, "pool": ["perc-kettle-1", "perc-kettle-2", "perc-kettle-3", "perc-kettle-4"], "varyChance": 0.6, "chance": 0.2 },
+        { "step": 14, "pool": ["perc-kettle-2", "perc-kettle-1", "perc-kettle-3", "perc-kettle-4"], "varyChance": 0.6, "chance": 0.45 },
         { "step": 18, "pool": ["perc-kettle-3", "perc-kettle-1", "perc-kettle-2", "perc-kettle-4"], "varyChance": 0.6, "chance": 0.4 },
-        { "step": 22, "pool": ["perc-kettle-4", "perc-kettle-1", "perc-kettle-2", "perc-kettle-3"], "varyChance": 0.6, "chance": 0.6 },
+        { "step": 22, "pool": ["perc-kettle-4", "perc-kettle-1", "perc-kettle-2", "perc-kettle-3"], "varyChance": 0.6, "chance": 0.45 },
         { "step": 26, "pool": ["perc-kettle-1", "perc-kettle-2", "perc-kettle-3", "perc-kettle-4"], "varyChance": 0.6, "chance": 0.5 },
-        { "step": 30, "pool": ["perc-kettle-2", "perc-kettle-1", "perc-kettle-3", "perc-kettle-4"], "varyChance": 0.6, "chance": 0.75 }
+        { "step": 30, "pool": ["perc-kettle-2", "perc-kettle-1", "perc-kettle-3", "perc-kettle-4"], "varyChance": 0.6, "chance": 0.45 }
       ]
     },
     {
@@ -41,6 +41,20 @@
         { "step": 44, "pool": ["perc-door-slam"], "chance": 0.2 },
         { "step": 60, "pool": ["perc-door-slam"], "chance": 0.75 }
       ]
+    },
+    {
+      "name": "crash",
+      "bars": 8,
+      "gain": 0.9,
+      "slots": [
+        { "step": 0, "pool": ["perc-red-crash-two"], "chance": 0.9 },
+        { "step": 64, "pool": ["perc-red-crash-two"], "chance": 0.5, "gain": 0.8 }
+      ]
+    },
+    {
+      "name": "snare",
+      "gain": 0.6,
+      "slots": [{ "step": 0, "pool": ["perc-snare-roll"], "fillEvery": 8, "chance": 0.6 }]
     },
     {
       "name": "horns",
@@ -74,10 +88,10 @@
       "gain": 0.8,
       "varyEveryBars": 4,
       "slots": [
-        { "step": 0, "pool": ["sting-pondering-reeds", "sting:*"], "varyChance": 0.7, "chance": 0.95 },
-        { "step": 16, "pool": ["sting-trumpet-moose", "sting:*"], "varyChance": 0.7, "chance": 0.8 },
-        { "step": 32, "pool": ["sting-surprised-strings", "sting:*"], "varyChance": 0.7, "chance": 0.95 },
-        { "step": 48, "pool": ["sting-skater-boy", "sting:*", { "clip": null, "weight": 3 }], "varyChance": 0.6, "chance": 0.75 }
+        { "step": 0, "pool": ["sting-pondering-reeds", { "clip": "sting-death-horns", "weight": 0.5 }, "sting:*"], "varyChance": 0.7, "chance": 0.95 },
+        { "step": 16, "pool": ["sting-trumpet-moose", { "clip": "sting-death-horns", "weight": 0.5 }, "sting:*"], "varyChance": 0.7, "chance": 0.65 },
+        { "step": 32, "pool": ["sting-surprised-strings", { "clip": "sting-death-horns", "weight": 0.5 }, "sting:*"], "varyChance": 0.7, "chance": 0.95 },
+        { "step": 48, "pool": ["sting-skater-boy", { "clip": "sting-death-horns", "weight": 0.5 }, "sting:*", { "clip": null, "weight": 3 }], "varyChance": 0.6, "chance": 0.75 }
       ]
     },
     {
@@ -88,10 +102,10 @@
       "choke": true,
       "varyEveryBars": 4,
       "slots": [
-        { "step": 8, "pool": ["sting-spy-guitar-three", "sting:*"], "varyChance": 0.8, "chance": 0.7 },
-        { "step": 24, "pool": ["sting-ooh", "sting:*"], "varyChance": 0.8, "chance": 0.55 },
-        { "step": 40, "pool": ["sting-iron-horns", "sting:*"], "varyChance": 0.8, "chance": 0.75 },
-        { "step": 56, "pool": ["sting-robo-needles", "sting:*"], "varyChance": 0.8, "chance": 0.6 }
+        { "step": 8, "pool": ["sting-spy-guitar-three", { "clip": "sting-death-horns", "weight": 0 }, "sting:*"], "varyChance": 0.8, "chance": 0.7 },
+        { "step": 24, "pool": ["sting-ooh", { "clip": "sting-death-horns", "weight": 0 }, "sting:*"], "varyChance": 0.8, "chance": 0.55 },
+        { "step": 40, "pool": ["sting-iron-horns", { "clip": "sting-death-horns", "weight": 0 }, "sting:*"], "varyChance": 0.8, "chance": 0.75 },
+        { "step": 56, "pool": ["sting-robo-needles", { "clip": "sting-death-horns", "weight": 0 }, "sting:*"], "varyChance": 0.8, "chance": 0.5 }
       ]
     },
     {
@@ -106,11 +120,11 @@
     }
   ],
   "sections": [
-    { "name": "leader", "bars": 4, "channels": { "echoes": 0, "door": 0, "horns": 0, "voices": 0, "stings": 0, "answers": 0 } },
+    { "name": "leader", "bars": 4, "channels": { "echoes": 0, "door": 0, "crash": 0, "snare": 0, "horns": 0, "voices": 0, "stings": 0, "answers": 0 } },
     { "name": "titles", "bars": 4, "channels": { "door": 0, "voices": 0, "stings": 0, "answers": 0 } },
     { "name": "feature", "bars": 16, "channels": { "voices": 0.8, "answers": 0.8 } },
     { "name": "interlude", "bars": 8, "channels": { "kettle": 0, "door": 0.7, "horns": 0.5 } },
     { "name": "climax", "bars": 16 },
-    { "name": "reel change", "bars": 8, "channels": { "horns": 0.7, "voices": 0.6, "stings": 0.4, "answers": 0.5 } }
+    { "name": "reel change", "bars": 8, "channels": { "snare": 0, "horns": 0.7, "voices": 0.6, "stings": 0.4, "answers": 0.5 } }
   ]
 }
