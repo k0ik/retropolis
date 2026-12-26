@@ -72,7 +72,7 @@ export interface SectionDef {
    * Chance (0–1) that each channel plays in this section, decided once as the
    * section starts: 0 is out, 1 is in. Channels not named play.
    */
-  channels?: Record<string, number>;
+  channels?: Partial<Record<string, number>>;
 }
 
 export interface SwingDef {
