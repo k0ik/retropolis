@@ -7,11 +7,14 @@ A browser piece that plays vintage film clips as the notes of a randomised step 
 - `npm run dev`: local server
 - `npm test`: Vitest, once
 - `npm run build`: type-check, then build to `dist/`
+- `npm run inventory`: measure `footage/` and rewrite the manifest and thumbnails. Run it whenever clips change. Needs `ffmpeg` and Node 22.18 or later.
 - `npx wrangler deploy`: deploy `dist/` to Cloudflare Workers
 
 ## Layout
 
-- `footage/`: Kirk's MP4s, and `manifest.json` from phase 2
+- `footage/`: Kirk's MP4s, with `manifest.json` and `thumbs/` made by the inventory script
+- `scripts/`: the inventory script. `measure.ts` is the pure, tested part.
+- `src/clips/manifest.ts`: the manifest's types
 - `songs/`: song JSON
 - `src/sequencer/`: the song clock. Pure logic: no audio, DOM or footage.
 - `src/main.ts`: the page
