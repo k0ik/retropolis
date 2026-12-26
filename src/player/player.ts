@@ -5,8 +5,8 @@ import type { Screen } from './screen';
 import { heardTime, Lead } from './sync';
 import { Voice } from './voice';
 
-/** Lifts the whole mix, which is mostly one clip at a time and so comes out quiet. */
-const LOUDNESS = 1.6;
+/** Lifts the whole mix a little. More would push the limiter when four clips land together. */
+const LOUDNESS = 1.3;
 
 /** How far ahead to fire clips, in seconds, so their films have time to load. */
 export const NOTICE = 1.5;

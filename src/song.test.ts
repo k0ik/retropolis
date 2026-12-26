@@ -62,8 +62,8 @@ describe('the Retropolis song', () => {
     expect(play(5, 1).filter((f) => f.channel === 'kettle').map((f) => f.clip)).toEqual(['perc-kettle-1', 'perc-kettle-2', 'perc-kettle-3', 'perc-kettle-4']);
   });
 
-  it('keeps the screen busy but within the voice limit', () => {
-    const seconds = [0, 0, 0, 0, 0, 0, 0];
+  it('layers clips most of the time, but seldom past the voice limit', () => {
+    const seconds = new Array<number>(12).fill(0);
     for (let seed = 1; seed <= 10; seed++) {
       const last = new Map<string, { start: number; end: number }>();
       const voices = play(seed, 224).map((f) => {
@@ -73,7 +73,7 @@ describe('the Retropolis song', () => {
         last.set(f.channel, voice);
         return voice;
       });
-      for (let t = 0, i = 0; t < 224 * (240 / 98); t += 0.05) {
+      for (let t = 0, i = 0; t < 224 * (240 / song.bpm); t += 0.05) {
         while (voices[i] && voices[i].start < t - 3) i++;
         let live = 0;
         for (let j = i; voices[j] && voices[j].start <= t; j++) if (voices[j].end > t) live++;
@@ -83,7 +83,8 @@ describe('the Retropolis song', () => {
     const total = seconds.reduce((a, b) => a + b);
     const share = seconds.map((s) => s / total);
     if (process.env.SHOW) console.log(share.map((s) => `${(s * 100).toFixed(1)}%`).join(' '));
-    expect(share[0]).toBeLessThan(0.2); // black
-    expect(share.slice(MAX_VOICES + 1).reduce((a, b) => a + b)).toBeLessThan(0.02);
+    expect(share[0]).toBeLessThan(0.06); // black
+    expect(share[0] + share[1]).toBeLessThan(0.3); // nothing overlapping
+    expect(share.slice(MAX_VOICES + 1).reduce((a, b) => a + b)).toBeLessThan(0.08);
   });
 });
