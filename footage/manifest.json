@@ -80,13 +80,13 @@
       "file": "note - struggles.mp4",
       "category": "note",
       "source": {
-        "collection": "",
+        "collection": "Prelinger Archives, Internet Archive",
         "title": "",
         "url": "",
-        "licence": ""
+        "licence": "public-domain"
       },
       "measured": {
-        "duration": 0.768,
+        "duration": 0.618,
         "width": 640,
         "height": 480,
         "fps": 29.97,
@@ -96,7 +96,7 @@
         "loudness": -26.8,
         "peak": -15.1,
         "black": 0.118,
-        "tail": 0.002
+        "tail": 0.039
       },
       "adjust": {}
     },
@@ -255,23 +255,23 @@
       "file": "sting - aaah.mp4",
       "category": "sting",
       "source": {
-        "collection": "",
+        "collection": "Prelinger Archives, Internet Archive",
         "title": "",
         "url": "",
-        "licence": ""
+        "licence": "public-domain"
       },
       "measured": {
-        "duration": 0.768,
+        "duration": 1.813,
         "width": 640,
         "height": 480,
         "fps": 29.97,
         "onset": 0.015,
-        "fadeStart": 0.768,
-        "end": 0.768,
-        "loudness": -18.8,
-        "peak": -10.9,
+        "fadeStart": 1.47,
+        "end": 1.702,
+        "loudness": -18.7,
+        "peak": -10.7,
         "black": 0.027,
-        "tail": 0.18
+        "tail": 0
       },
       "adjust": {}
     },
@@ -280,23 +280,23 @@
       "file": "sting - aaah two.mp4",
       "category": "sting",
       "source": {
-        "collection": "",
+        "collection": "Prelinger Archives, Internet Archive",
         "title": "",
         "url": "",
-        "licence": ""
+        "licence": "public-domain"
       },
       "measured": {
-        "duration": 0.768,
+        "duration": 1.45,
         "width": 640,
         "height": 480,
         "fps": 29.97,
         "onset": 0.01,
-        "fadeStart": 0.768,
-        "end": 0.768,
+        "fadeStart": 1.301,
+        "end": 1.435,
         "loudness": -18.4,
         "peak": -10.5,
-        "black": 0.078,
-        "tail": 0.346
+        "black": 0.11,
+        "tail": 0.027
       },
       "adjust": {}
     },
@@ -330,23 +330,23 @@
       "file": "sting - iron horns.mp4",
       "category": "sting",
       "source": {
-        "collection": "",
+        "collection": "Prelinger Archives, Internet Archive",
         "title": "",
         "url": "",
-        "licence": ""
+        "licence": "public-domain"
       },
       "measured": {
-        "duration": 0.768,
+        "duration": 1.109,
         "width": 640,
         "height": 480,
         "fps": 29.97,
         "onset": 0.1,
-        "fadeStart": 0.768,
-        "end": 0.768,
+        "fadeStart": 0.79,
+        "end": 1.068,
         "loudness": -20.8,
         "peak": -10.1,
         "black": 0.031,
-        "tail": 0.278
+        "tail": 0.008
       },
       "adjust": {}
     },
@@ -355,23 +355,23 @@
       "file": "sting - ooh.mp4",
       "category": "sting",
       "source": {
-        "collection": "",
+        "collection": "Prelinger Archives, Internet Archive",
         "title": "",
         "url": "",
-        "licence": ""
+        "licence": "public-domain"
       },
       "measured": {
-        "duration": 0.768,
+        "duration": 1.045,
         "width": 640,
         "height": 480,
         "fps": 29.97,
         "onset": 0.035,
-        "fadeStart": 0.768,
-        "end": 0.768,
+        "fadeStart": 0.895,
+        "end": 1.001,
         "loudness": -21.2,
         "peak": -12.4,
-        "black": 0.024,
-        "tail": 0.178
+        "black": 0.02,
+        "tail": 0.004
       },
       "adjust": {}
     },
@@ -430,23 +430,23 @@
       "file": "sting - robo needles.mp4",
       "category": "sting",
       "source": {
-        "collection": "",
+        "collection": "Prelinger Archives, Internet Archive",
         "title": "",
         "url": "",
-        "licence": ""
+        "licence": "public-domain"
       },
       "measured": {
-        "duration": 0.768,
+        "duration": 1.002,
         "width": 640,
         "height": 480,
         "fps": 29.97,
         "onset": 0.13,
-        "fadeStart": 0.768,
-        "end": 0.768,
+        "fadeStart": 0.89,
+        "end": 1.001,
         "loudness": -21.2,
         "peak": -11.4,
         "black": 0.114,
-        "tail": 0.369
+        "tail": 0.028
       },
       "adjust": {}
     },
@@ -480,23 +480,23 @@
       "file": "sting - spy guitar.mp4",
       "category": "sting",
       "source": {
-        "collection": "",
+        "collection": "Prelinger Archives, Internet Archive",
         "title": "",
         "url": "",
-        "licence": ""
+        "licence": "public-domain"
       },
       "measured": {
-        "duration": 0.768,
+        "duration": 2.453,
         "width": 640,
         "height": 480,
         "fps": 29.97,
-        "onset": 0.015,
-        "fadeStart": 0.768,
-        "end": 0.768,
+        "onset": 0.01,
+        "fadeStart": 2.069,
+        "end": 2.369,
         "loudness": -19.3,
         "peak": -8.3,
         "black": 0.02,
-        "tail": 0.202
+        "tail": 0.003
       },
       "adjust": {}
     },
@@ -505,23 +505,23 @@
       "file": "sting - spy guitar three.mp4",
       "category": "sting",
       "source": {
-        "collection": "",
+        "collection": "Prelinger Archives, Internet Archive",
         "title": "",
         "url": "",
-        "licence": ""
+        "licence": "public-domain"
       },
       "measured": {
-        "duration": 0.768,
+        "duration": 1.386,
         "width": 640,
         "height": 480,
         "fps": 29.97,
         "onset": 0.025,
-        "fadeStart": 0.767,
-        "end": 0.768,
+        "fadeStart": 1.145,
+        "end": 1.335,
         "loudness": -19.7,
         "peak": -11.3,
         "black": 0.051,
-        "tail": 0.255
+        "tail": 0.005
       },
       "adjust": {}
     },
@@ -530,23 +530,23 @@
       "file": "sting - spy guitar two.mp4",
       "category": "sting",
       "source": {
-        "collection": "",
+        "collection": "Prelinger Archives, Internet Archive",
         "title": "",
         "url": "",
-        "licence": ""
+        "licence": "public-domain"
       },
       "measured": {
-        "duration": 0.768,
+        "duration": 2.816,
         "width": 640,
         "height": 480,
         "fps": 29.97,
         "onset": 0.015,
-        "fadeStart": 0.768,
-        "end": 0.768,
-        "loudness": -22.1,
+        "fadeStart": 2.655,
+        "end": 2.803,
+        "loudness": -20.7,
         "peak": -11.1,
-        "black": 0.051,
-        "tail": 0.234
+        "black": 0.047,
+        "tail": 0.012
       },
       "adjust": {}
     },
@@ -630,23 +630,23 @@
       "file": "sting - welder horns.mp4",
       "category": "sting",
       "source": {
-        "collection": "",
+        "collection": "Prelinger Archives, Internet Archive",
         "title": "",
         "url": "",
-        "licence": ""
+        "licence": "public-domain"
       },
       "measured": {
-        "duration": 0.768,
+        "duration": 1.301,
         "width": 640,
         "height": 480,
         "fps": 29.97,
-        "onset": 0.02,
-        "fadeStart": 0.768,
-        "end": 0.768,
+        "onset": 0.015,
+        "fadeStart": 1.015,
+        "end": 1.301,
         "loudness": -23.1,
         "peak": -12.5,
-        "black": 0.071,
-        "tail": 0.446
+        "black": 0.067,
+        "tail": 0.011
       },
       "adjust": {}
     },
@@ -655,23 +655,23 @@
       "file": "vocal - amazing demonstration.mp4",
       "category": "vocal",
       "source": {
-        "collection": "",
+        "collection": "Prelinger Archives, Internet Archive",
         "title": "",
         "url": "",
-        "licence": ""
+        "licence": "public-domain"
       },
       "measured": {
-        "duration": 0.768,
+        "duration": 1.45,
         "width": 640,
         "height": 480,
         "fps": 29.97,
-        "onset": 0.005,
-        "fadeStart": 0.767,
-        "end": 0.768,
+        "onset": 0,
+        "fadeStart": 1.335,
+        "end": 1.435,
         "loudness": -23.2,
-        "peak": -9.2,
+        "peak": -8.1,
         "black": 0.059,
-        "tail": 0.494
+        "tail": 0.078
       },
       "adjust": {}
     },
@@ -705,23 +705,23 @@
       "file": "vocal - come to life.mp4",
       "category": "vocal",
       "source": {
-        "collection": "",
+        "collection": "Prelinger Archives, Internet Archive",
         "title": "",
         "url": "",
-        "licence": ""
+        "licence": "public-domain"
       },
       "measured": {
-        "duration": 0.768,
+        "duration": 1.002,
         "width": 640,
         "height": 480,
         "fps": 29.97,
         "onset": 0.015,
-        "fadeStart": 0.767,
-        "end": 0.768,
+        "fadeStart": 0.834,
+        "end": 1.001,
         "loudness": -25.8,
         "peak": -12.2,
         "black": 0.043,
-        "tail": 0.44
+        "tail": 0.04
       },
       "adjust": {}
     },
@@ -755,23 +755,23 @@
       "file": "vocal - I kknow.mp4",
       "category": "vocal",
       "source": {
-        "collection": "",
+        "collection": "Prelinger Archives, Internet Archive",
         "title": "",
         "url": "",
-        "licence": ""
+        "licence": "public-domain"
       },
       "measured": {
-        "duration": 0.768,
+        "duration": 0.874,
         "width": 640,
         "height": 480,
         "fps": 29.97,
         "onset": 0.095,
-        "fadeStart": 0.767,
-        "end": 0.768,
+        "fadeStart": 0.834,
+        "end": 0.868,
         "loudness": -20.9,
         "peak": -11.3,
         "black": 0.059,
-        "tail": 0.272
+        "tail": 0.12
       },
       "adjust": {}
     },

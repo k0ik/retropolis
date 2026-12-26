@@ -105,7 +105,7 @@ At 98 bpm that is 56 bars, or about 2 minutes 17 seconds.
 
 - Both horn clips are double notes, about 0.305 s apart. That is an eighth note at 98 bpm, so the second note lands on the grid too.
 - The four kettle hits sound for 0.42–0.60 s. A quarter note is 0.61 s, so each clears just before the next.
-- Stings sound for 0.93–1.57 s, 1.26 s in the middle. A half note is 1.22 s.
+- Stings sound for 0.87–2.79 s, 1.29 s in the middle. A half note is 1.22 s, and the longest, `sting-spy-guitar-two`, runs a little over a bar.
 
 The rolls run longer than their fill: the truck roll lasts 1.39 s, a little over two beats, so from beat 3 it spills slightly into the downbeat. Swing would pull the horns' second notes off the grid, so the first song leaves it out.
 
