@@ -32,6 +32,7 @@ Clips live in `footage/` under Kirk's own filenames, `<category> - <name>.mp4`. 
   "file": "perc - Kettle 2.mp4",
   "category": "perc",
   "source": {
+    "collection": "Prelinger Archives, Internet Archive",
     "title": "Title of the film",
     "url": "https://…",
     "licence": "public-domain"
@@ -62,7 +63,7 @@ Clips live in `footage/` under Kirk's own filenames, `<category> - <name>.mp4`. 
 
 | Field | Meaning |
 | --- | --- |
-| `source` | Where the clip came from. `licence` is `public-domain` or `CC0-1.0`. Entered by hand. The script lists clips that lack it and never guesses. |
+| `source` | Where the clip came from. `licence` is `public-domain` or `CC0-1.0`. Entered by hand. The script lists clips without a source or licence, and never guesses. `title` and `url` name the film itself, and stay blank until known. |
 | `measured` | Written by the inventory script, and overwritten each time it runs |
 | `onset` | When the sound comes within 12 dB of the clip's loud level, so hiss before a hit isn't mistaken for it. Playback begins here, and the hit lands on the beat. |
 | `fadeStart`, `end` | When picture and sound are both fading, and when both are gone |
@@ -229,5 +230,5 @@ Later, perhaps: per-clip pitch shift, more songs, recording a run to video.
 - [ ] **Can a pool name a whole category?** An entry such as `"note:*"` would let new footage join a song without editing it. Recommended before step 4.
 - [ ] **Screen or lighten?** Decide by eye in step 3.
 - [ ] **What does the page show besides film?** A start click is unavoidable, because browsers block sound until then. A title card in the style of a silent film would suit. Is there any caption after that?
-- [ ] **Who supplies sources and licences?** They can't be read from the files. A list of source links from Kirk would be enough to fill the manifest.
+- [x] **Where are the clips from?** The first 19 all come from the Prelinger Archives on the Internet Archive, marked Public Domain there (Kirk, December 2026). Which film each came from isn't recorded.
 - [ ] **Where will it live?** A `workers.dev` address, or a domain of its own?

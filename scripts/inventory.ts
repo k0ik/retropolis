@@ -94,7 +94,7 @@ const clips: ManifestClip[] = named.map(({ file, id, category }) => {
     id,
     file,
     category,
-    source: kept?.source ?? { title: '', url: '', licence: '' },
+    source: kept?.source ?? { collection: '', title: '', url: '', licence: '' },
     measured,
     adjust: kept?.adjust ?? {},
   };
@@ -112,6 +112,7 @@ console.table(
   ),
 );
 const list = (what: string, found: string[]) => found.length && console.log(`${what} (${found.length}): ${found.join(', ')}`);
-list('No source or licence', clips.filter((c) => !c.source.url || !c.source.licence).map((c) => c.id));
+list('No source or licence', clips.filter((c) => !(c.source.collection || c.source.url) || !c.source.licence).map((c) => c.id));
+list('Film not identified', clips.filter((c) => !c.source.title).map((c) => c.id));
 list('Not faded to black', clips.filter((c) => c.measured.tail > 0.03).map((c) => c.id));
 list('In the old manifest but no longer in footage/', old.clips.filter((c) => !soundLevels.has(c.id)).map((c) => c.id));

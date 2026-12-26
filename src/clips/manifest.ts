@@ -5,6 +5,9 @@ export type Category = (typeof CATEGORIES)[number];
 
 /** Where a clip came from. Entered by hand; blank until known. */
 export interface Source {
+  /** The archive or collection it was found in. */
+  collection: string;
+  /** The film itself, and its own page, where known. */
   title: string;
   url: string;
   licence: 'public-domain' | 'CC0-1.0' | '';
