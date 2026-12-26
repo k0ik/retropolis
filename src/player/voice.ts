@@ -16,7 +16,8 @@ export class Voice {
   readonly fadeTime: number;
   readonly film: Film | undefined;
   private started = false;
-  private cutTime = Infinity;
+  /** When it was cut short, if it was. */
+  cutTime = Infinity;
   private cutFade = 0;
   private readonly source: AudioBufferSourceNode;
   private readonly gain: GainNode;
@@ -49,6 +50,10 @@ export class Voice {
     this.film?.play(ctx, this.startTime, lead);
   }
 
+  hold(held: boolean): void {
+    if (this.started) this.film?.hold(held);
+  }
+
   /** How strongly to show the picture at a heard time, 0–1. */
   brightness(heard: number): number {
     if (heard < this.startTime || heard >= this.endTime) return 0;
@@ -58,9 +63,14 @@ export class Voice {
     return Math.max(0, level);
   }
 
-  /** Cut it off at `when` with a short fade of sound and picture. */
+  /** Cut it off at `when` with a short fade of sound and picture, or drop it if it hasn't begun. */
   cut(when: number, fade = 0.06): void {
-    const at = Math.max(when, this.startTime);
+    if (when <= this.startTime) {
+      this.cutTime = this.endTime = this.startTime;
+      this.source.stop();
+      return;
+    }
+    const at = when;
     if (at + fade >= this.endTime) return;
     this.cutTime = at;
     this.cutFade = fade;

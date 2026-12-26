@@ -54,6 +54,12 @@ export class Film {
     this.ready = true;
   }
 
+  /** Stop or carry on, when the whole piece is paused. */
+  hold(held: boolean): void {
+    if (held) this.video.pause();
+    else this.video.play().catch(() => {});
+  }
+
   /** Start moving, and keep in step with a sound that is heard from `startTime` on the audio clock. */
   play(ctx: AudioContext, startTime: number, lead: Lead): void {
     const v = this.video;
@@ -95,7 +101,7 @@ export class Film {
 export class FilmStore {
   private films = new Map<LoadedClip, Film[]>();
 
-  async prepare(loaded: LoadedClip, copies = 2): Promise<void> {
+  async prepare(loaded: LoadedClip, copies: number): Promise<void> {
     const have = this.films.get(loaded) ?? [];
     this.films.set(loaded, have);
     const fresh = Array.from({ length: Math.max(0, copies - have.length) }, () => new Film(loaded));
@@ -105,8 +111,14 @@ export class FilmStore {
 
   /** A film waiting at its onset, or undefined if every copy is busy. */
   take(loaded: LoadedClip): Film | undefined {
-    const film = this.films.get(loaded)?.find((f) => f.ready);
+    const films = this.films.get(loaded) ?? [];
+    const film = films.find((f) => f.ready);
     if (film) film.ready = false;
+    // This hit goes without a picture. Make sure the next one doesn't.
+    else {
+      console.warn(`[retropolis] no film of ${loaded.clip.id} was free`);
+      void this.prepare(loaded, films.length + 1);
+    }
     return film;
   }
 }

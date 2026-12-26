@@ -19,7 +19,8 @@ A browser piece that plays vintage film clips as the notes of a randomised step 
 - `src/sequencer/`: the song clock. Pure logic: no audio, DOM or footage.
 - `src/player/`: plays and draws clips in sync. `Player` is the way in.
 - `src/clips/library.ts`: finds clips and their files
-- `src/bench.ts`: the test bench, for judging sync and blending
+- `src/song.ts`: the song page. `src/songPlayer.ts` joins the sequencer to the player.
+- `src/bench.ts`: the test bench (`?bench`), for judging sync and blending
 - `src/main.ts`: the page
 
 ## Rules

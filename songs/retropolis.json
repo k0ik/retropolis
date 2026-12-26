@@ -1,0 +1,77 @@
+{
+  "id": "retropolis",
+  "bpm": 98,
+  "channels": [
+    {
+      "name": "kettle",
+      "gain": 0.9,
+      "varyEveryBars": 4,
+      "slots": [
+        { "step": 0, "pool": [{ "clip": "perc-kettle-1", "weight": 3 }, "perc-kettle-2", "perc-kettle-3", "perc-kettle-4"], "varyChance": 0.3, "gain": 1 },
+        { "step": 4, "pool": [{ "clip": "perc-kettle-2", "weight": 3 }, "perc-kettle-1", "perc-kettle-3", "perc-kettle-4"], "varyChance": 0.4, "gain": 0.7 },
+        { "step": 8, "pool": [{ "clip": "perc-kettle-3", "weight": 3 }, "perc-kettle-1", "perc-kettle-2", "perc-kettle-4"], "varyChance": 0.4, "gain": 0.85 },
+        { "step": 12, "pool": [{ "clip": "perc-kettle-4", "weight": 3 }, "perc-kettle-1", "perc-kettle-2", "perc-kettle-3"], "varyChance": 0.4, "gain": 0.7 },
+        { "step": 8, "pool": ["perc-truck-kettles", "perc-kettle-truck-roll"], "varyChance": 0.3, "fillEvery": 4, "chance": 0.5, "gain": 0.85 },
+        { "step": 8, "pool": ["perc-kettle-truck-roll", "perc-truck-kettles"], "varyChance": 0.3, "fillEvery": 8, "chance": 0.9, "gain": 0.95 }
+      ]
+    },
+    {
+      "name": "horns",
+      "bars": 2,
+      "gain": 0.6,
+      "choke": true,
+      "varyEveryBars": 2,
+      "slots": [
+        { "step": 6, "pool": ["note-horn-2", "note:*", null], "chance": 0.35 },
+        { "step": 10, "pool": ["note-horn-1", "note:*"], "chance": 0.35 },
+        { "step": 14, "pool": ["note-horn-2", "note:*", null], "chance": 0.45 },
+        { "step": 18, "pool": ["note-horn-1", "note:*"], "chance": 0.5 },
+        { "step": 22, "pool": ["note-horn-2", "note:*"], "chance": 0.5 },
+        { "step": 26, "pool": ["note-horn-1", "note:*", null], "chance": 0.45 },
+        { "step": 28, "pool": ["note-horn-2", "note:*", null], "chance": 0.3, "gain": 0.85 },
+        { "step": 30, "pool": ["note-horn-1", "note:*"], "chance": 0.4, "gain": 0.85 }
+      ]
+    },
+    {
+      "name": "voices",
+      "bars": 4,
+      "group": "lead",
+      "choke": true,
+      "varyEveryBars": 4,
+      "slots": [
+        { "step": 24, "pool": ["vocal-fighting-time", "vocal:*"], "varyChance": 0.8, "chance": 0.35 },
+        { "step": 48, "pool": ["vocal-northern-skies", "vocal:*"], "varyChance": 0.8, "chance": 0.4 }
+      ]
+    },
+    {
+      "name": "stings",
+      "bars": 4,
+      "gain": 0.85,
+      "group": "lead",
+      "choke": true,
+      "varyEveryBars": 4,
+      "slots": [
+        { "step": 0, "pool": ["sting-pondering-reeds", "sting:*"], "varyChance": 0.7, "chance": 0.95 },
+        { "step": 16, "pool": ["sting-trumpet-moose", "sting:*", { "clip": null, "weight": 3 }], "varyChance": 0.6, "chance": 0.45 },
+        { "step": 32, "pool": ["sting-surprised-strings", "sting:*"], "varyChance": 0.7, "chance": 0.9 },
+        { "step": 40, "pool": ["sting-skater-boy", "sting:*", { "clip": null, "weight": 2 }], "varyChance": 0.6, "chance": 0.4, "gain": 0.9 }
+      ]
+    },
+    {
+      "name": "scratches",
+      "bars": 8,
+      "gain": 0.4,
+      "varyEveryBars": 8,
+      "slots": [{ "step": 0, "pool": ["fx-film-leader-crackle", "fx:*"], "chance": 0.85 }],
+      "random": { "pool": ["fx:*"], "chancePerBar": 0.15, "gain": 0.8 }
+    }
+  ],
+  "sections": [
+    { "name": "leader", "bars": 4, "channels": { "horns": 0, "voices": 0, "stings": 0 } },
+    { "name": "titles", "bars": 4, "channels": { "voices": 0, "stings": 0 } },
+    { "name": "feature", "bars": 16, "channels": { "voices": 0.5 } },
+    { "name": "interlude", "bars": 8, "channels": { "kettle": 0, "horns": 0.3 } },
+    { "name": "climax", "bars": 16 },
+    { "name": "reel change", "bars": 8, "channels": { "horns": 0.5, "voices": 0.6, "stings": 0 } }
+  ]
+}
