@@ -21,6 +21,7 @@ A browser piece that plays vintage film clips as the notes of a randomised step 
 - `src/player/drums.ts`: the synthesised kick and snare, until there is footage for them
 - `src/clips/library.ts`: finds clips and their files
 - `src/song.ts`: the song page. `src/songPlayer.ts` joins the sequencer to the player.
+- `src/loader.ts`: loads clips in the order a run needs them, while it plays
 - `src/bench.ts`: the test bench (`?bench`), for judging sync and blending
 - `src/main.ts`: the page
 

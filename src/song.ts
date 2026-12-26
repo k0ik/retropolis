@@ -1,9 +1,10 @@
 import songFile from '../songs/retropolis.json';
 import { clips, fetchClip } from './clips/library';
 import type { ManifestClip } from './clips/manifest';
+import { Loader } from './loader';
 import { loadClip, SyncMeter, type LoadedClip, type Player } from './player';
 import { expandPools, randomSeed, type Song } from './sequencer';
-import { SongPlayer } from './songPlayer';
+import { firstHits, SongPlayer } from './songPlayer';
 
 export const song = expandPools(songFile as Song, clips);
 
@@ -14,15 +15,28 @@ export const songClips: ManifestClip[] = (() => {
   return clips.filter((c) => ids.has(c.id));
 })();
 
-const files = new Map<ManifestClip, Promise<ArrayBuffer>>();
+/** A run can begin once the clips heard in its first so many seconds are loaded. The rest load as it plays. */
+const HEAD_START = 20;
+
+const loader = new Loader<LoadedClip>(async (id) => {
+  const clip = songClips.find((c) => c.id === id)!;
+  // Decoding needs no permission to play sound, so it can start before the button is pressed.
+  return loadClip(new OfflineAudioContext(2, 1, 48000), clip, await fetchClip(clip));
+});
+
+/** Load a run's clips in the order it plays them. Returns those it needs before it can begin. */
+function loadFor(seed: number): string[] {
+  const first = firstHits(song, songClips, seed);
+  loader.want(first.keys());
+  return [...first].filter(([, time]) => time < HEAD_START).map(([id]) => id);
+}
+
+const asked = Number(new URLSearchParams(location.search).get('seed'));
+const firstSeed = Number.isInteger(asked) && asked > 0 ? asked : randomSeed();
 
 /** Start downloading before anyone presses start. */
 export function prefetchSong(): void {
-  for (const clip of songClips) {
-    const file = fetchClip(clip);
-    file.catch(() => {}); // reported when the song starts
-    files.set(clip, file);
-  }
+  loadFor(firstSeed);
 }
 
 /** How long the controls stay up after the last touch or movement. */
@@ -32,29 +46,20 @@ export async function startSong(player: Player, onProgress: (done: number, total
   const { ctx, screen } = player;
   const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
-  let done = 0;
-  onProgress(done, songClips.length);
-  const library = new Map<string, LoadedClip>();
-  await Promise.all(
-    songClips.map(async (clip) => {
-      library.set(clip.id, await loadClip(ctx, clip, await (files.get(clip) ?? fetchClip(clip))));
-      onProgress(++done, songClips.length);
-    }),
-  );
+  await loader.ready(loadFor(firstSeed), onProgress);
 
   // ---- Runs ----
 
   let run: SongPlayer;
   const begin = (seed: number) => {
     player.stop();
-    run = new SongPlayer(player, song, library, seed);
+    run = new SongPlayer(player, song, songClips, loader.loaded, seed);
     run.start(ctx.currentTime + 1); // a breath of black, while the first films load
     const url = new URL(location.href);
     url.searchParams.set('seed', String(seed));
     history.replaceState(null, '', url);
   };
-  const asked = Number(new URLSearchParams(location.search).get('seed'));
-  begin(Number.isInteger(asked) && asked > 0 ? asked : randomSeed());
+  begin(firstSeed);
 
   // ---- Controls ----
 
@@ -73,9 +78,13 @@ export async function startSong(player: Player, onProgress: (done: number, total
     else await player.resume();
     showControls();
   };
+  let nextSeed = firstSeed;
   const newRun = async () => {
     if (paused) await setPaused(false);
-    begin(randomSeed());
+    const seed = (nextSeed = randomSeed());
+    // The old run plays on meanwhile. If a clip can't be had, the new one does without it.
+    await loader.ready(loadFor(seed)).catch(() => {});
+    if (seed === nextSeed) begin(seed); // unless yet another was asked for
   };
   const toggleFull = () => {
     if (document.fullscreenElement) void document.exitFullscreen();

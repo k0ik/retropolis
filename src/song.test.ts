@@ -5,6 +5,7 @@ import type { Manifest } from './clips/manifest';
 import { clipLength } from './player/clip';
 import { DRUMS, drumLength, renderDrum } from './player/drums';
 import { makeWay, MAX_VOICES } from './player/limit';
+import { firstHits } from './songPlayer';
 import { expandPools, mulberry32, Sequencer, type SeqEvent, type Song } from './sequencer';
 
 type Fire = Extract<SeqEvent, { type: 'fire' }>;
@@ -130,6 +131,18 @@ describe('the Retropolis song', () => {
     expect(share[0]).toBeLessThan(0.12); // black, as the drums have no picture
     expect(share[0] + share[1]).toBeLessThan(0.5); // nothing overlapping
     expect(share.slice(MAX_VOICES + 1).reduce((a, b) => a + b)).toBeLessThan(0.08);
+  });
+});
+
+describe('firstHits', () => {
+  it('knows when each clip of a run is first needed, soonest first', () => {
+    const used = clips.filter((c) => play(1, 1024).some((f) => f.clip === c.id));
+    const first = firstHits(song, used, 7);
+    const run = play(7, 64).filter((f) => !DRUMS.includes(f.clip));
+    for (const { clip } of run) expect(first.get(clip)).toBeCloseTo(run.find((f) => f.clip === clip)!.time, 9);
+    const times = [...first.values()];
+    expect(times).toEqual([...times].sort((a, b) => a - b));
+    expect(first.size).toBe(used.length);
   });
 });
 

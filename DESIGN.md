@@ -213,6 +213,8 @@ The audio clock is the only clock. Pictures follow it.
 
 **Loading.** Each file is fetched once. The bytes are decoded into an `AudioBuffer` for sound, and wrapped in a blob URL for muted `<video>` elements. Seeking a blob is local, so it doesn't depend on the server supporting range requests.
 
+A seed always plays the same run, so the page plays it through in advance, silently, to learn when each clip is first needed. It loads the clips in that order, four at a time, starting before anyone presses start. Music begins once the first 20 seconds' clips are in, and the rest arrive while it plays. If a clip is late, its hits are passed over and the rest of the run is unchanged. A new run reorders what is left, and the old run plays on until the new one is ready.
+
 **Starting a hit**
 
 1. The sequencer reports a hit 1.5 s ahead, and it borrows a video element.
@@ -268,7 +270,7 @@ Later, perhaps: per-clip pitch shift, more songs, recording a run to video.
 - [x] **Should kettle hits ring over each other, or cut each other off?** Ring, if they come back. They are muted for now.
 - [x] **Is one clip on screen at a time enough?** No. Kirk found it sparse, so the song is faster and denser. Fading the picture more slowly than the sound is still untried.
 - [x] **Can a pool name a whole category?** Yes, as `"note:*"`.
-- [x] **How much footage can one page hold?** Video elements no longer limit it. Every clip the song uses is still downloaded at the start, about 20 MB for 51, so a much larger library should load in the background.
+- [x] **How much footage can one page hold?** Video elements no longer limit it. Clips load as the run needs them, so the wait at the start doesn't grow with the library. Every clip the page has loaded stays in memory, about 20 MB of files for 51 clips plus their decoded sound, so a library several times larger may need to forget old ones.
 - [ ] **Screen or lighten?** Screen for now.
 - [ ] **Should the title card have more of a silent-film look?** It is plain type for now.
 - [x] **Where are the clips from?** All 60 come from the Prelinger Archives on the Internet Archive, marked Public Domain there (Kirk, December 2026). Which film each came from isn't recorded.
