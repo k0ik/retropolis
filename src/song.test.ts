@@ -53,11 +53,12 @@ describe('makeWay', () => {
 });
 
 describe('the Retropolis song', () => {
-  it('names only clips that exist, and uses all the footage but the percussion', () => {
+  it('names only clips that exist, and uses all the footage but the muted percussion', () => {
     const warn = vi.spyOn(console, 'warn');
     const used = new Set(Array.from({ length: 20 }, (_, i) => i + 1).flatMap((seed) => play(seed, 256).map((f) => f.clip)));
     expect(warn).not.toHaveBeenCalled();
-    const wanted = clips.filter((c) => c.category !== 'perc').map((c) => c.id);
+    const percussion = ['perc-cork-pop', 'perc-crash-car', 'perc-crash-car-two'];
+    const wanted = clips.filter((c) => c.category !== 'perc' || percussion.includes(c.id)).map((c) => c.id);
     expect([...used].sort()).toEqual([...wanted, ...DRUMS].sort());
   });
 
