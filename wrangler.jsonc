@@ -4,5 +4,8 @@
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist"
-  }
+  },
+  // `wrangler preview` refuses to run without this block, even when it's empty.
+  // Cloudflare uses it to build a preview of each pull request.
+  "previews": {}
 }
