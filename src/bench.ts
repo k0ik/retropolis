@@ -1,3 +1,4 @@
+import song from '../songs/retropolis.json';
 import { clipById, clips, fetchClip } from './clips/library';
 import { loadClip, NOTICE, SyncMeter, type Blend, type LoadedClip, type Player, type Voice } from './player';
 
@@ -9,7 +10,7 @@ import { loadClip, NOTICE, SyncMeter, type Blend, type LoadedClip, type Player, 
  * the blend, and ?metronome adds a click on every beat.
  */
 
-const BEAT = 60 / 98;
+const BEAT = 60 / song.bpm;
 const BEATS_PER_BAR = 4;
 /** The beat each layer starts on, counted from 0. */
 const LAYER_BEATS = [0, 1, 2];
