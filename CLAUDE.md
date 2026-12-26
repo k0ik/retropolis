@@ -18,6 +18,7 @@ A browser piece that plays vintage film clips as the notes of a randomised step 
 - `songs/`: song JSON
 - `src/sequencer/`: the song clock. Pure logic: no audio, DOM or footage.
 - `src/player/`: plays and draws clips in sync. `Player` is the way in.
+- `src/player/drums.ts`: the synthesised kick and snare, until there is footage for them
 - `src/clips/library.ts`: finds clips and their files
 - `src/song.ts`: the song page. `src/songPlayer.ts` joins the sequencer to the player.
 - `src/bench.ts`: the test bench (`?bench`), for judging sync and blending
@@ -27,6 +28,7 @@ A browser piece that plays vintage film clips as the notes of a randomised step 
 
 - Never push to `main` directly. Work on a branch and open a pull request. Kirk has said Claude may merge its own pull requests without asking (December 2026), once the checks pass.
 - Work in the phases in `DESIGN.md`, and stop for review after each.
+- Kirk wants the song to grow before it is pruned (December 2026). Don't play a clip less, or leave it out, without asking.
 - Never rename, re-encode or edit files in `footage/`. Clip ids come from filenames, odd spellings included.
 - Every clip needs a source and licence (public domain or CC0). Leave unknown ones blank and report them. Never guess.
 - In the manifest, scripts write `measured` and people write `source` and `adjust`.

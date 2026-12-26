@@ -9,7 +9,7 @@ export const song = expandPools(songFile as Song, clips);
 
 /** The clips the song can reach. */
 export const songClips: ManifestClip[] = (() => {
-  const pools = song.channels.flatMap((ch) => [...ch.slots.map((s) => s.pool), ch.random?.pool ?? []]);
+  const pools = song.channels.filter((ch) => !ch.mute).flatMap((ch) => [...ch.slots.map((s) => s.pool), ch.random?.pool ?? []]);
   const ids = new Set(pools.flat().map((e) => (e !== null && typeof e === 'object' ? e.clip : e)));
   return clips.filter((c) => ids.has(c.id));
 })();

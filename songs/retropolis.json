@@ -5,6 +5,7 @@
   "channels": [
     {
       "name": "kettle",
+      "mute": true,
       "gain": 0.9,
       "varyEveryBars": 4,
       "slots": [
@@ -18,6 +19,7 @@
     },
     {
       "name": "echoes",
+      "mute": true,
       "bars": 2,
       "gain": 0.45,
       "varyEveryBars": 2,
@@ -34,6 +36,7 @@
     },
     {
       "name": "door",
+      "mute": true,
       "bars": 4,
       "gain": 0.85,
       "slots": [
@@ -44,6 +47,7 @@
     },
     {
       "name": "crash",
+      "mute": true,
       "bars": 8,
       "gain": 0.9,
       "slots": [
@@ -52,23 +56,42 @@
       ]
     },
     {
-      "name": "snare",
+      "name": "snare roll",
+      "mute": true,
       "gain": 0.6,
       "slots": [{ "step": 0, "pool": ["perc-snare-roll"], "fillEvery": 8, "chance": 0.6 }]
+    },
+    {
+      "name": "kick",
+      "gain": 0.5,
+      "slots": [
+        { "step": 0, "pool": ["drum-kick"] },
+        { "step": 8, "pool": ["drum-kick"] },
+        { "step": 10, "pool": ["drum-kick"], "gain": 0.8 }
+      ]
+    },
+    {
+      "name": "snare",
+      "gain": 0.36,
+      "slots": [
+        { "step": 4, "pool": ["drum-snare"] },
+        { "step": 12, "pool": ["drum-snare"] }
+      ]
     },
     {
       "name": "horns",
       "bars": 2,
       "gain": 0.6,
       "choke": true,
-      "varyEveryBars": 2,
+      "hold": true,
+      "varyEveryBars": 8,
       "slots": [
-        { "step": 4, "pool": ["note-horn-2", "note:*"], "chance": 0.55 },
-        { "step": 8, "pool": ["note-horn-1", "note:*", null], "chance": 0.4 },
-        { "step": 12, "pool": ["note-horn-2", "note:*"], "chance": 0.65 },
-        { "step": 20, "pool": ["note-horn-1", "note:*"], "chance": 0.7 },
-        { "step": 24, "pool": ["note-horn-2", "note:*"], "chance": 0.6 },
-        { "step": 28, "pool": ["note-horn-1", "note:*"], "chance": 0.75 }
+        { "step": 4, "pool": ["note:*"], "varyChance": 0.12, "chance": 0.7 },
+        { "step": 8, "pool": ["note:*"], "varyChance": 0.12, "chance": 0.5 },
+        { "step": 12, "pool": ["note:*"], "varyChance": 0.12, "chance": 0.8 },
+        { "step": 20, "pool": ["note:*"], "varyChance": 0.12, "chance": 0.75 },
+        { "step": 24, "pool": ["note:*"], "varyChance": 0.12, "chance": 0.6 },
+        { "step": 28, "pool": ["note:*"], "varyChance": 0.12, "chance": 0.9 }
       ]
     },
     {
@@ -76,36 +99,36 @@
       "bars": 4,
       "group": "reply",
       "choke": true,
-      "varyEveryBars": 4,
+      "hold": true,
+      "varyEveryBars": 8,
       "slots": [
-        { "step": 24, "pool": ["vocal-fighting-time", "vocal:*"], "varyChance": 0.8, "chance": 0.5 },
-        { "step": 48, "pool": ["vocal-northern-skies", "vocal:*"], "varyChance": 0.8, "chance": 0.6 }
+        { "step": 24, "pool": ["vocal:*"], "varyChance": 0.2, "chance": 0.7 },
+        { "step": 48, "pool": ["vocal:*"], "varyChance": 0.2, "chance": 0.75 }
       ]
     },
     {
       "name": "stings",
       "bars": 4,
       "gain": 0.8,
-      "varyEveryBars": 4,
+      "hold": true,
+      "varyEveryBars": 8,
       "slots": [
-        { "step": 0, "pool": ["sting-pondering-reeds", { "clip": "sting-death-horns", "weight": 0.5 }, "sting:*"], "varyChance": 0.7, "chance": 0.95 },
-        { "step": 16, "pool": ["sting-trumpet-moose", { "clip": "sting-death-horns", "weight": 0.5 }, "sting:*"], "varyChance": 0.7, "chance": 0.65 },
-        { "step": 32, "pool": ["sting-surprised-strings", { "clip": "sting-death-horns", "weight": 0.5 }, "sting:*"], "varyChance": 0.7, "chance": 0.95 },
-        { "step": 48, "pool": ["sting-skater-boy", { "clip": "sting-death-horns", "weight": 0.5 }, "sting:*", { "clip": null, "weight": 3 }], "varyChance": 0.6, "chance": 0.75 }
+        { "step": 0, "pool": ["sting:*"], "varyChance": 0.15 },
+        { "step": 16, "pool": ["sting:*"], "varyChance": 0.15, "chance": 0.75 },
+        { "step": 32, "pool": ["sting:*"], "varyChance": 0.15 },
+        { "step": 48, "pool": ["sting:*"], "varyChance": 0.15, "chance": 0.75 }
       ]
     },
     {
       "name": "answers",
-      "bars": 4,
+      "bars": 2,
       "gain": 0.6,
       "group": "reply",
-      "choke": true,
-      "varyEveryBars": 4,
+      "hold": true,
+      "varyEveryBars": 8,
       "slots": [
-        { "step": 8, "pool": ["sting-spy-guitar-three", { "clip": "sting-death-horns", "weight": 0 }, "sting:*"], "varyChance": 0.8, "chance": 0.7 },
-        { "step": 24, "pool": ["sting-ooh", { "clip": "sting-death-horns", "weight": 0 }, "sting:*"], "varyChance": 0.8, "chance": 0.55 },
-        { "step": 40, "pool": ["sting-iron-horns", { "clip": "sting-death-horns", "weight": 0 }, "sting:*"], "varyChance": 0.8, "chance": 0.75 },
-        { "step": 56, "pool": ["sting-robo-needles", { "clip": "sting-death-horns", "weight": 0 }, "sting:*"], "varyChance": 0.8, "chance": 0.5 }
+        { "step": 8, "pool": ["sting:*"], "varyChance": 0.2, "chance": 0.85 },
+        { "step": 24, "pool": ["sting:*"], "varyChance": 0.2, "chance": 0.95 }
       ]
     },
     {
@@ -120,11 +143,11 @@
     }
   ],
   "sections": [
-    { "name": "leader", "bars": 4, "channels": { "echoes": 0, "door": 0, "crash": 0, "snare": 0, "horns": 0, "voices": 0, "stings": 0, "answers": 0 } },
-    { "name": "titles", "bars": 4, "channels": { "door": 0, "voices": 0, "stings": 0, "answers": 0 } },
-    { "name": "feature", "bars": 16, "channels": { "voices": 0.8, "answers": 0.8 } },
-    { "name": "interlude", "bars": 8, "channels": { "kettle": 0, "door": 0.7, "horns": 0.5 } },
+    { "name": "leader", "bars": 8, "channels": { "voices": 0, "stings": 0, "answers": 0 } },
+    { "name": "titles", "bars": 8, "channels": { "voices": 0, "stings": 0 } },
+    { "name": "feature", "bars": 16 },
+    { "name": "interlude", "bars": 8, "channels": { "kick": 0, "snare": 0, "horns": 0.5 } },
     { "name": "climax", "bars": 16 },
-    { "name": "reel change", "bars": 8, "channels": { "snare": 0, "horns": 0.7, "voices": 0.6, "stings": 0.4, "answers": 0.5 } }
+    { "name": "reel change", "bars": 8, "channels": { "stings": 0, "voices": 0.6 } }
   ]
 }

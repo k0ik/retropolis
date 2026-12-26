@@ -4,7 +4,7 @@
 
 Retropolis is a browser piece that plays short vintage film clips as the notes of a randomised step sequencer. Each clip is a sound and its picture together: a kettle drum being struck, a horn player's single note, a line of speech. The sequencer fires them on a beat grid, and every few bars any slot may swap its clip for another from its pool. The piece runs forever, is never the same twice, and always keeps time.
 
-The model is the generative Flash music video of the 1990s, rebuilt with found footage. The pictures are mostly black and white, with bursts of colour, full screen, and glow through one another like multiple exposures.
+The model is the generative Flash music video of the 1990s, rebuilt with found footage. The pictures are black and white, full screen, and glow through one another like multiple exposures.
 
 It shares a sequencer with its sibling, [musicbox](https://github.com/k0ik/musicbox) ("Coyote"), and nothing else. Coyote draws hand-keyframed vector shapes. Retropolis has its own look, names and clip format.
 
@@ -20,7 +20,7 @@ It shares a sequencer with its sibling, [musicbox](https://github.com/k0ik/music
 
 ## Footage and the manifest
 
-Clips live in `footage/` under Kirk's own filenames, `<category> - <name>.mp4`. They are 4:3, with sound, and mostly faded to black. Most are black and white. The December 2026 cartoon clips are in colour, and are shown that way. They are 640×480, and the first 19 sound for 0.4–1.7 s.
+Clips live in `footage/` under Kirk's own filenames, `<category> - <name>.mp4`. They are 4:3, with sound, and mostly faded to black. Most are black and white. The December 2026 cartoon clips are in colour, and the player turns them grey. Kirk tried the colour and found it distracting: animation against live action is change enough, and one palette is more hypnotic. They are 640×480, and the first 19 sound for 0.4–1.7 s.
 
 **Ids come from filenames.** Lowercase the name, drop the extension, treat everything before the first hyphen as the category, and turn each run of other characters into one hyphen. So `perc - Kettle 2.mp4` becomes `perc-kettle-2`, and `sting-callaiope.mp4` becomes `sting-callaiope`. Spelling is never corrected, because songs refer to the id. Two files that give the same id, or an unknown category, stop the script with an error.
 
@@ -76,47 +76,48 @@ A later `adjust.pitch`, in semitones, can be added without changing anything els
 
 ## The music
 
-The clips aren't tuned or tempo-matched, so the music can't lean on harmony. It has to come from pulse, density, layering and call and response. The first version left a lot of silence, and Kirk found it sparse (December 2026), so now two or three clips usually overlap.
+The clips aren't tuned or tempo-matched, so the music can't lean on harmony. It has to come from pulse, layering, call and response, and above all repetition.
 
-**Kettle (perc): the clock.** Quarter notes, always there except when a whole section drops it. The four kettle clips are a sequence: each adds another pair of headlights in the dark. So they start as beats 1, 2, 3 and 4, and a bar fills up as it plays. Swaps then shuffle the order, but each beat favours its own kettle, so the sequence keeps coming home. Beat 1 is loudest, beat 3 a little less, and beats 2 and 4 are softer, which makes a slow march instead of a metronome. Rolls are only ever fills: from beat 3, at the end of about half the 4-bar phrases and most 8-bar ones, where the longer truck roll is favoured. A roll takes over the kettle until the bar line, then the downbeat lands on a fresh hit.
+**Repetition.** Kirk's rule (December 2026): grooves emerge from chance combinations, and listeners need time to hear them. Repeating also teaches people which picture makes which sound. So the melodic channels `hold`. Each draws a pattern when the run starts, both the clips and which steps sound, and loops it. Every 8 bars, each slot has a 12–20% chance of drawing again. On average about one hit in seven differs from one 8 bars to the next. The patterns carry on through the sections, so a figure that drops out comes back the same.
 
-**Echoes (perc): the push.** Quieter kettles on the off-beats, over a two-bar pattern, each with a 20–45% chance. They ring over the main kettle and fill the gaps between beats. The leader leaves them out, so the opening is still just headlights.
+**Let it grow.** Don't prune clips yet. Every clip in a category has the same chance, however long or odd.
 
-**Door (perc): the punctuation.** A car door slams on beat 4, usually at the end of the four-bar cycle and about half the time at its middle. It lands like a snare and answers the kettle's roll. It waits for the feature section to appear. The clip creaks for 0.15 s before the slam, so its `adjust.onset` skips to the slam itself.
+**Kick and snare: the beat.** Kirk's pattern, in eighths: `k & s & k k s &`. That is kick on 1, 3 and the "and" of 3, and snare on 2 and 4. It never varies. The two sounds are synthesised in `src/player/drums.ts` and have no picture. They stand in until there is footage of modern-sounding drums.
 
-**Snare and crash (perc): the hinge.** In the last bar of an 8-bar phrase, a snare roll often builds under everything, and a red crash usually lands on the next downbeat. A crash sometimes marks the middle of the phrase too. The roll fills the bar almost exactly. It has two accents about two beats apart, and its `adjust.onset` puts them within about 0.03 s of beats 1 and 3.
+**Percussion clips: muted for now.** Kirk found the endless kettles more rowing crew than breakbeat. All the percussion channels are still in the song with `mute` on: kettle, echoes, door, crash and snare roll. Muted clips aren't downloaded.
 
-**Horns (note): the loose figure.** A two-bar pattern on the beat, each hit with a 40–75% chance of sounding. Each horn clip is a double note, so its second note supplies the off-beat. The first bar is sparser and the second busier, so figures lean towards the next downbeat. Beat 1 of both bars stays empty to leave room for a sting. Because the pattern is fixed and only the chances vary, figures sound related without repeating. A new horn cuts off the last, as one player would.
+- The kettles are quarter notes with rolls as fills, and quieter echoes on the off-beats.
+- The door slams on beat 4. Its `adjust.onset` skips a 0.15 s creak.
+- The snare roll fills the last bar of an 8-bar phrase and the crash lands on the next downbeat. The roll's `adjust.onset` puts its two accents within about 0.03 s of beats 1 and 3.
 
-**Stings: the melody.** One on most downbeats, over a four-bar cycle. They ring on over each other. The last bar of the cycle sometimes rests.
+**Horns (note): the figure.** A two-bar loop on the beat, with 50–90% of its steps filled. Each horn clip is a double note, so its second note supplies the off-beat. Beat 1 of both bars stays empty to leave room for a sting. A new horn cuts off the last, as one player would.
 
-**Answers (sting): the second line.** Quieter stings on beat 3, so they land over the tail of the downbeat's sting. This is most of the layering. `sting-death-horns` lasts 5.2 s, so only the main stings play it, and less often.
+**Stings: the melody.** A four-bar loop, with a sting on the first and third downbeats and usually the others. They ring on over each other.
 
-**Vocals: the singer.** On beat 3 of the second bar and beat 1 of the fourth, about half the time. A voice takes the answers' place, so it has only the main sting to compete with. Speech is most striking when the band stops, so one section drops the kettle and gives the voice the floor.
+**Answers (sting): the second line.** Quieter stings on beat 3, in a two-bar loop, so they land over the tail of the downbeat's sting.
+
+**Vocals: the singer.** A four-bar loop, on beat 3 of the second bar and beat 1 of the fourth. A voice takes the answers' place, so it has only the main sting to compete with. Speech is most striking when the band stops, so one section drops the drums and gives the voice the floor.
 
 **Scratches (fx): the film itself.** On the grid, a crackle can mark the start of each 8 bars, like a reel change. Off the grid, a drop lands at a random moment about once every 7 bars. It is the only thing allowed off the beat, so it reads as dirt on the film.
 
-**Arc.** Sections play in order and loop, but each may leave a channel out by chance, so no two trips round are alike:
+**Arc.** Sections play in order and loop. They bring the loops in and out one or two at a time, so each can be heard on its own first:
 
 | Section | Bars | What plays |
 | --- | --- | --- |
-| Leader | 4 | Kettle and scratches |
-| Titles | 4 | Echoes and horns join, with a snare roll into the feature |
-| Feature | 16 | Stings and the door join, usually answers and voices |
-| Interlude | 8 | No main kettle: voices, stings, answers and echoes, perhaps horns |
+| Leader | 8 | Kick, snare, horns and scratches |
+| Titles | 8 | Answers join |
+| Feature | 16 | Everything |
+| Interlude | 8 | No drums, and perhaps no horns |
 | Climax | 16 | Everything |
-| Reel change | 8 | Kettle, echoes and scratches, and some of the rest |
+| Reel change | 8 | No stings, and perhaps no voices |
 
-At 112 bpm that is 56 bars, or 2 minutes exactly.
+At 112 bpm that is 64 bars, or about 2 minutes 17 seconds.
 
 **Tempo and swing.** 112 bpm, lightly swung: off-beats fall 57% of the way through the beat. The first version was 98 bpm and straight, which Kirk found sparse.
 
 - Both horn clips are double notes, about 0.305 s apart. At 98 bpm that was exactly an eighth note. At 112 bpm it is 57% of a beat, so the swing is set to match and the second note still lands on the grid. That only works for horns that start on a beat, so they all do.
 - **If the tempo changes, change the swing with it:** `amount` = 0.305 × bpm ÷ 60. Straight is 98 bpm, and full triplet swing is about 131.
-- The four kettle hits sound for 0.42–0.60 s. A beat is 0.54 s, so the longest now runs slightly into the next.
 - Stings sound for 0.87–2.79 s, 1.31 s in the middle, apart from `sting-death-horns` at 5.2 s. A half note is 1.07 s, so most are still sounding when an answer lands.
-
-The rolls run longer than their fill: the truck roll lasts 1.39 s, about two and a half beats, so from beat 3 it spills into the downbeat.
 
 ## Song format
 
@@ -167,7 +168,7 @@ This shortened example shows every feature. The first song is `songs/retropolis.
 **From Coyote, unchanged**
 
 - `bars`: a channel's pattern length. Default 1.
-- `pool`: clip ids, `null` for a rest, or `{ "clip": id, "weight": n }`. The first entry plays first. New here: `"sting:*"` stands for every sting the pool doesn't already name, so new footage joins by itself. Kettles are named one by one, because hits and rolls share a category.
+- `pool`: clip ids, `null` for a rest, or `{ "clip": id, "weight": n }`. The first entry plays first. New here: `"sting:*"` stands for every sting the pool doesn't already name, so new footage joins by itself. Percussion is named clip by clip, because hits and rolls share a category.
 - `varyEveryBars` (default 4) and `varyChance` (default 0.5): how often a slot may swap clip, and how likely it is to. Swaps fall on bar lines and never pick the clip just played.
 - `choke`: a new hit cuts off the channel's previous clip.
 - `gain`: the channel's volume.
@@ -177,6 +178,9 @@ This shortened example shows every feature. The first song is `songs/retropolis.
 | Feature | Field | Rule |
 | --- | --- | --- |
 | Fire chance | slot `chance` | Rolled each time the slot comes round. Default 1. |
+| Held patterns | channel `hold` | The pattern repeats exactly. Each slot draws its clip, and whether it sounds, when the run starts. It draws both again only when it varies, so `chance` is rolled then instead of every time round. |
+| Mute | channel `mute` | The channel is left out, as if it weren't in the song. |
+| Synthesised drums | clip `drum-kick`, `drum-snare` | Named in a pool like a clip. Sound only, so they don't count towards the voice limit. |
 | Accents | slot `gain` | Multiplies the channel's gain. Default 1. |
 | Exclusive groups | channel `group` | A hit is skipped while another channel in its group is still sounding. It isn't cut off, so nobody is interrupted mid-word. On the same step, the channel listed first goes first. |
 | Fills | slot `fillEvery` | Fires only in the last bar of every phrase of that many bars. `step` counts within that bar. When a fill sounds, it silences the channel's ordinary slots until the bar line. If its chance fails, the beat carries on. An 8-bar fill beats a 4-bar one. |
@@ -221,7 +225,7 @@ In headless Chromium at 60 Hz, every frame on screen was within about 45 ms of i
 
 **Voice limit.** At most 4 clips at once. A fifth removes the oldest clip that has passed its `fadeStart`, or the oldest of all if none has. Removal is a very short fade of sound and picture, so it doesn't click. The same short fade finishes any clip whose `tail` is above 0.
 
-In simulated runs of the first song, more than 4 clips are due about 8% of the time. The screen is black 3% of the time and shows one clip 18%, two 26%, three 28% and four or more 24%.
+In simulated runs of the first song, more than 4 clips are never due. The screen is black 8% of the time and shows one clip 34%, two 42%, three 15% and four 2%. It is emptier than before because the drums have no picture.
 
 **The page.** A title card waits for a press, then there is nothing but film. Moving the mouse or tapping brings up pause, new run and full screen for a few seconds. Keys: space, R and F. The seed is in the address, so a run can be kept or shared.
 
@@ -230,7 +234,6 @@ In simulated runs of the first song, more than 4 clips are due about 8% of the t
 | `?seed=1234` | Replays a run |
 | `?blend=lighten` | Changes the blend |
 | `?greys` | Leaves each clip's black as it is |
-| `?mono` | Shows the colour clips in black and white |
 | `?sync` | Shows how well picture and sound agree |
 | `?bench` | Opens the test bench |
 
@@ -247,10 +250,10 @@ Later, perhaps: per-clip pitch shift, more songs, recording a run to video.
 
 ## Open questions
 
-- [x] **Should kettle hits ring over each other, or cut each other off?** Ring. The overlap is part of the layering.
+- [x] **Should kettle hits ring over each other, or cut each other off?** Ring, if they come back. They are muted for now.
 - [x] **Is one clip on screen at a time enough?** No. Kirk found it sparse, so the song is faster and denser. Fading the picture more slowly than the sound is still untried.
 - [x] **Can a pool name a whole category?** Yes, as `"note:*"`.
-- [x] **How much footage can one page hold?** Video elements no longer limit it. Every clip is still downloaded at the start, about 15 MB for 43, so a much larger library should load in the background.
+- [x] **How much footage can one page hold?** Video elements no longer limit it. Every clip the song uses is still downloaded at the start, about 13 MB for 35, so a much larger library should load in the background.
 - [ ] **Screen or lighten?** Screen for now.
 - [ ] **Should the title card have more of a silent-film look?** It is plain type for now.
 - [x] **Where are the clips from?** They all come from the Prelinger Archives on the Internet Archive, marked Public Domain there (Kirk, December 2026). Which film each came from isn't recorded.
