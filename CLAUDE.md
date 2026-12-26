@@ -25,7 +25,7 @@ A browser piece that plays vintage film clips as the notes of a randomised step 
 
 ## Rules
 
-- Never push to `main` without asking Kirk. Work on a branch and open a pull request.
+- Never push to `main` directly. Work on a branch and open a pull request. Kirk has said Claude may merge its own pull requests without asking (December 2026), once the checks pass.
 - Work in the phases in `DESIGN.md`, and stop for review after each.
 - Never rename, re-encode or edit files in `footage/`. Clip ids come from filenames, odd spellings included.
 - Every clip needs a source and licence (public domain or CC0). Leave unknown ones blank and report them. Never guess.

@@ -82,6 +82,8 @@ The clips aren't tuned or tempo-matched, so the music can't lean on harmony. It 
 
 **Echoes (perc): the push.** Quieter kettles on the off-beats, over a two-bar pattern, each with a 30–75% chance. They ring over the main kettle and fill the gaps between beats. The leader leaves them out, so the opening is still just headlights.
 
+**Door (perc): the punctuation.** A car door slams on beat 4, usually at the end of the four-bar cycle and about half the time at its middle. It lands like a snare and answers the kettle's roll. It waits for the feature section to appear. The clip creaks for 0.15 s before the slam, so its `adjust.onset` skips to the slam itself.
+
 **Horns (note): the loose figure.** A two-bar pattern on the beat, each hit with a 40–75% chance of sounding. Each horn clip is a double note, so its second note supplies the off-beat. The first bar is sparser and the second busier, so figures lean towards the next downbeat. Beat 1 of both bars stays empty to leave room for a sting. Because the pattern is fixed and only the chances vary, figures sound related without repeating. A new horn cuts off the last, as one player would.
 
 **Stings: the melody.** One on most downbeats, over a four-bar cycle. They ring on over each other. The last bar of the cycle sometimes rests.
@@ -98,7 +100,7 @@ The clips aren't tuned or tempo-matched, so the music can't lean on harmony. It 
 | --- | --- | --- |
 | Leader | 4 | Kettle and scratches |
 | Titles | 4 | Echoes and horns join |
-| Feature | 16 | Stings join, usually answers and voices |
+| Feature | 16 | Stings and the door join, usually answers and voices |
 | Interlude | 8 | No main kettle: voices, stings, answers and echoes, perhaps horns |
 | Climax | 16 | Everything |
 | Reel change | 8 | Kettle, echoes and scratches, and some of the rest |
@@ -217,7 +219,7 @@ In headless Chromium at 60 Hz, every frame on screen was within about 45 ms of i
 
 **Voice limit.** At most 4 clips at once. A fifth removes the oldest clip that has passed its `fadeStart`, or the oldest of all if none has. Removal is a very short fade of sound and picture, so it doesn't click. The same short fade finishes any clip whose `tail` is above 0.
 
-In simulated runs of the first song, more than 4 clips are due about 4% of the time. The screen is black 3% of the time and shows one clip 20%, two 30%, three 29% and four or more 19%.
+In simulated runs of the first song, more than 4 clips are due about 6% of the time. The screen is black 3% of the time and shows one clip 18%, two 28%, three 29% and four or more 23%.
 
 **The page.** A title card waits for a press, then there is nothing but film. Moving the mouse or tapping brings up pause, new run and full screen for a few seconds. Keys: space, R and F. The seed is in the address, so a run can be kept or shared.
 
@@ -248,5 +250,5 @@ Later, perhaps: per-clip pitch shift, more songs, recording a run to video.
 - [x] **How much footage can one page hold?** Video elements no longer limit it. Every clip is still downloaded at the start, about 8 MB for 32, so a much larger library should load in the background.
 - [ ] **Screen or lighten?** Screen for now.
 - [ ] **Should the title card have more of a silent-film look?** It is plain type for now.
-- [x] **Where are the clips from?** The first 19 all come from the Prelinger Archives on the Internet Archive, marked Public Domain there (Kirk, December 2026). Which film each came from isn't recorded.
+- [x] **Where are the clips from?** The first 19 all come from the Prelinger Archives on the Internet Archive, marked Public Domain there (Kirk, December 2026). The 13 added next have the same source. Which film each came from isn't recorded.
 - [ ] **Where will it live?** A `workers.dev` address, or a domain of its own?

@@ -101,6 +101,33 @@
       "adjust": {}
     },
     {
+      "id": "perc-door-slam",
+      "file": "perc - door slam.mp4",
+      "category": "perc",
+      "source": {
+        "collection": "",
+        "title": "",
+        "url": "",
+        "licence": ""
+      },
+      "measured": {
+        "duration": 0.917,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0,
+        "fadeStart": 0.685,
+        "end": 0.905,
+        "loudness": -18.5,
+        "peak": -7.4,
+        "black": 0.055,
+        "tail": 0.015
+      },
+      "adjust": {
+        "onset": 0.145
+      }
+    },
+    {
       "id": "perc-kettle-1",
       "file": "perc - kettle 1.mp4",
       "category": "perc",

@@ -33,6 +33,16 @@
       ]
     },
     {
+      "name": "door",
+      "bars": 4,
+      "gain": 0.85,
+      "slots": [
+        { "step": 28, "pool": ["perc-door-slam"], "chance": 0.55 },
+        { "step": 44, "pool": ["perc-door-slam"], "chance": 0.2 },
+        { "step": 60, "pool": ["perc-door-slam"], "chance": 0.75 }
+      ]
+    },
+    {
       "name": "horns",
       "bars": 2,
       "gain": 0.6,
@@ -96,10 +106,10 @@
     }
   ],
   "sections": [
-    { "name": "leader", "bars": 4, "channels": { "echoes": 0, "horns": 0, "voices": 0, "stings": 0, "answers": 0 } },
-    { "name": "titles", "bars": 4, "channels": { "voices": 0, "stings": 0, "answers": 0 } },
+    { "name": "leader", "bars": 4, "channels": { "echoes": 0, "door": 0, "horns": 0, "voices": 0, "stings": 0, "answers": 0 } },
+    { "name": "titles", "bars": 4, "channels": { "door": 0, "voices": 0, "stings": 0, "answers": 0 } },
     { "name": "feature", "bars": 16, "channels": { "voices": 0.8, "answers": 0.8 } },
-    { "name": "interlude", "bars": 8, "channels": { "kettle": 0, "horns": 0.5 } },
+    { "name": "interlude", "bars": 8, "channels": { "kettle": 0, "door": 0.7, "horns": 0.5 } },
     { "name": "climax", "bars": 16 },
     { "name": "reel change", "bars": 8, "channels": { "horns": 0.7, "voices": 0.6, "stings": 0.4, "answers": 0.5 } }
   ]
