@@ -78,13 +78,25 @@ A later `adjust.pitch`, in semitones, can be added without changing anything els
 
 The clips aren't tuned or tempo-matched, so the music can't lean on harmony. It has to come from pulse, layering, call and response, and above all repetition.
 
-**Repetition.** Kirk's rule (December 2026): grooves emerge from chance combinations, and listeners need time to hear them. Repeating also teaches people which picture makes which sound. So the melodic channels `hold`. Each draws a pattern when the run starts, both the clips and which steps sound, and loops it. Every 8 bars, each slot has a 12–20% chance of drawing again. On average about one hit in seven differs from one 8 bars to the next. The patterns carry on through the sections, so a figure that drops out comes back the same.
+**Repetition.** Kirk's rule (December 2026): grooves emerge from chance combinations, and listeners need time to hear them. Repeating also teaches people which picture makes which sound. So the melodic channels `hold`. Each draws a pattern when the run starts, both the clips and which steps sound, and loops it. The rhythm hardly changes: every 8 bars, each step has a 6% chance of drawing again. The patterns carry on through the sections, so a figure that drops out comes back much the same.
+
+**Taking turns.** Repetition must not become a fixture. Kirk noticed the cork pop and then the night sky never leaving, and simulation showed that every horn and car crash did the same. So each melodic channel has a `cast`: a few clips at a time, changing one at a time. A newcomer takes over the steps of the clip it replaces, so the groove holds while its sound changes, and the clip that left stays away for a while.
+
+| Channel | Clips at once | One changes every | Each stays |
+| --- | --- | --- | --- |
+| Horns | 2 | 16 bars | 32 bars, 69 s |
+| Voices | 2 | 16 bars | 32 bars |
+| Stings | 3 | 12 bars | 36 bars, 77 s |
+| Answers | 2 | 16 bars | 32 bars |
+| Car crashes | 1 | 16 bars | 16 bars, 34 s |
+
+The changes are offset so that few land together. In simulated runs, about 7 in 10 hits stay the same from one 8 bars to the next within a section. Stings and answers share clips, so one can sometimes stay on by moving from one to the other.
 
 **Let it grow.** Don't prune clips yet. Every clip in a category has the same chance, however long or odd.
 
 **Kick and snare: the beat.** Kirk's pattern, in eighths: `k & s & k k s &`. That is kick on 1, 3 and the "and" of 3, and snare on 2 and 4. It never varies. The two sounds are synthesised in `src/player/drums.ts` and have no picture. They stand in until there is footage of modern-sounding drums.
 
-**Cork pops and car crashes (perc): the colour on the beat.** These play over the kick and snare, on held loops like the melody. The cork pops off the beat, in the gaps Kirk's pattern leaves: usually the "and" of 4, sometimes the "and" of 2, over two bars. It is a guest, not a fixture: Kirk found it ever-present, so whole sections now go without it, and it plays in about a third of the song. The car crashes mark the start of every four bars, and often beat 4 at the end with the snare. The interlude drops both with the drums. `perc-crash-car-two` skips 0.02 s to reach its hit.
+**Cork pops and car crashes (perc): the colour on the beat.** These play over the kick and snare, on held loops like the melody. The cork pops off the beat, in the gaps Kirk's pattern leaves: usually the "and" of 4, sometimes the "and" of 2, over two bars. It is a guest, not a fixture: whole sections go without it, and it plays in under a third of the song. The car crashes and `perc-crash` mark the start of every four bars, and often beat 4 at the end with the snare. They too sit out some sections. The interlude drops both with the drums. `perc-crash-car-two` skips 0.02 s to reach its hit.
 
 **Older percussion clips: muted for now.** Kirk found the endless kettles more rowing crew than breakbeat. Their channels are still in the song with `mute` on: kettle, echoes, door, crash and snare roll. Muted clips aren't downloaded.
 
@@ -107,11 +119,11 @@ The clips aren't tuned or tempo-matched, so the music can't lean on harmony. It 
 | Section | Bars | What plays |
 | --- | --- | --- |
 | Leader | 8 | Kick, snare, horns and scratches |
-| Titles | 8 | Car crashes and answers join, and perhaps cork pops |
-| Feature | 16 | Everything, but cork pops only half the time |
+| Titles | 8 | Answers join, and perhaps crashes and cork pops |
+| Feature | 16 | Everything, though crashes and cork pops only by chance |
 | Interlude | 8 | No drums, and perhaps no horns |
-| Climax | 16 | Everything, and more often than not cork pops |
-| Reel change | 8 | No stings, and perhaps no voices |
+| Climax | 16 | Everything, with crashes and cork pops more likely |
+| Reel change | 8 | No stings or cork pops, and perhaps no voices or crashes |
 
 At 112 bpm that is 64 bars, or about 2 minutes 17 seconds.
 
@@ -181,6 +193,7 @@ This shortened example shows every feature. The first song is `songs/retropolis.
 | --- | --- | --- |
 | Fire chance | slot `chance` | Rolled each time the slot comes round. Default 1. |
 | Held patterns | channel `hold` | The pattern repeats exactly. Each slot draws its clip, and whether it sounds, when the run starts. It draws both again only when it varies, so `chance` is rolled then instead of every time round. |
+| Casts | channel `cast` | Only `size` clips play at once. Every `everyBars` bars the one that has been on longest leaves, and one that has been away a while takes over its steps. `offset` shifts the changes. The channel's slots share the cast, drawn evenly from their pools. |
 | Mute | channel `mute` | The channel is left out, as if it weren't in the song. |
 | Synthesised drums | clip `drum-kick`, `drum-snare` | Named in a pool like a clip. Sound only, so they don't count towards the voice limit. |
 | Accents | slot `gain` | Multiplies the channel's gain. Default 1. |
@@ -227,7 +240,7 @@ In headless Chromium at 60 Hz, every frame on screen was within about 45 ms of i
 
 **Voice limit.** At most 4 clips at once. A fifth removes the oldest clip that has passed its `fadeStart`, or the oldest of all if none has. Removal is a very short fade of sound and picture, so it doesn't click. The same short fade finishes any clip whose `tail` is above 0.
 
-In simulated runs of the first song, more than 4 clips are due about 1% of the time. The screen is black 9% of the time and shows one clip 30%, two 35%, three 19% and four or more 7%.
+In simulated runs of the first song, more than 4 clips are due about 2% of the time. The screen is black 10% of the time and shows one clip 30%, two 34%, three 19% and four or more 8%.
 
 **The page.** A title card waits for a press, then there is nothing but film. Moving the mouse or tapping brings up pause, new run and full screen for a few seconds. Keys: space, R and F. The seed is in the address, so a run can be kept or shared.
 
@@ -255,8 +268,8 @@ Later, perhaps: per-clip pitch shift, more songs, recording a run to video.
 - [x] **Should kettle hits ring over each other, or cut each other off?** Ring, if they come back. They are muted for now.
 - [x] **Is one clip on screen at a time enough?** No. Kirk found it sparse, so the song is faster and denser. Fading the picture more slowly than the sound is still untried.
 - [x] **Can a pool name a whole category?** Yes, as `"note:*"`.
-- [x] **How much footage can one page hold?** Video elements no longer limit it. Every clip the song uses is still downloaded at the start, about 16 MB for 41, so a much larger library should load in the background.
+- [x] **How much footage can one page hold?** Video elements no longer limit it. Every clip the song uses is still downloaded at the start, about 20 MB for 51, so a much larger library should load in the background.
 - [ ] **Screen or lighten?** Screen for now.
 - [ ] **Should the title card have more of a silent-film look?** It is plain type for now.
-- [x] **Where are the clips from?** The first 43 come from the Prelinger Archives on the Internet Archive, marked Public Domain there (Kirk, December 2026). Which film each came from isn't recorded. Seven more, added on 26 December, are blank until Kirk confirms them.
+- [x] **Where are the clips from?** All 60 come from the Prelinger Archives on the Internet Archive, marked Public Domain there (Kirk, December 2026). Which film each came from isn't recorded.
 - [ ] **Where will it live?** A `workers.dev` address, or a domain of its own?

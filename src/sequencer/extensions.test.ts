@@ -206,6 +206,48 @@ describe('held patterns', () => {
   });
 });
 
+describe('casts', () => {
+  const clips = ['a', 'b', 'c', 'd', 'e', 'f'];
+  const cast = songOf([{
+    name: 'n',
+    hold: true,
+    cast: { size: 2, everyBars: 4, offset: 2 },
+    slots: [0, 4, 8, 12].map((step) => ({ step, pool: clips, varyChance: 0 })),
+  }]);
+  const heard = (seed: number) => {
+    const { fires } = run(cast, 200, {}, seed);
+    return Array.from({ length: 200 }, (_, b) => fires.filter((f) => barOf(f) === b).map((f) => f.clip));
+  };
+
+  it('play so many clips at a time, changing one at a time', () => {
+    const bars = heard(1);
+    bars.forEach((bar, b) => {
+      expect(new Set(bar).size).toBe(2);
+      if (!b) return;
+      const changed = bar.filter((clip, i) => clip !== bars[b - 1][i]).length;
+      expect(changed).toBe(b > 2 && (b - 2) % 4 === 0 ? 2 : 0); // the newcomer takes over two steps
+    });
+  });
+
+  it('give each clip a turn of the same length, then a rest', () => {
+    for (let seed = 1; seed <= 10; seed++) {
+      const bars = heard(seed);
+      for (const clip of clips) {
+        const on = new Set(bars.flatMap((bar, b) => (bar.includes(clip) ? [b] : [])));
+        const starts = [...on].filter((b) => !on.has(b - 1) && b > 10 && b < 180);
+        expect(starts.length).toBeGreaterThan(0);
+        for (const from of starts) {
+          for (let b = 0; b < 8; b++) expect(on.has(from + b)).toBe(true);
+          for (let b = 1; b <= 8; b++) {
+            expect(on.has(from - b)).toBe(false);
+            expect(on.has(from + 7 + b)).toBe(false);
+          }
+        }
+      }
+    }
+  });
+});
+
 describe('muted channels', () => {
   it('make no sound, and leave the rest of the run as if they were not there', () => {
     const other: ChannelDef = { name: 'o', slots: [{ step: 0, pool: ['x', 'y'], chance: 0.5 }] };

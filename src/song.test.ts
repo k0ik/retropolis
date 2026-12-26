@@ -57,7 +57,7 @@ describe('the Retropolis song', () => {
     const warn = vi.spyOn(console, 'warn');
     const used = new Set(Array.from({ length: 20 }, (_, i) => i + 1).flatMap((seed) => play(seed, 256).map((f) => f.clip)));
     expect(warn).not.toHaveBeenCalled();
-    const percussion = ['perc-cork-pop', 'perc-crash-car', 'perc-crash-car-two'];
+    const percussion = ['perc-cork-pop', 'perc-crash', 'perc-crash-car', 'perc-crash-car-two'];
     const wanted = clips.filter((c) => c.category !== 'perc' || percussion.includes(c.id)).map((c) => c.id);
     expect([...used].sort()).toEqual([...wanted, ...DRUMS].sort());
   });
@@ -79,13 +79,31 @@ describe('the Retropolis song', () => {
     let all = 0;
     for (let seed = 1; seed <= 20; seed++) {
       const fires = play(seed, 64);
-      const [before, after] = [phrase(fires, 16), phrase(fires, 24)]; // the two halves of the feature
-      kept += [...after].filter((hit) => before.has(hit)).length;
-      all += after.size;
+      // The two halves of the feature, and of the climax.
+      for (const [first, second] of [[16, 24], [40, 48]]) {
+        const [before, after] = [phrase(fires, first), phrase(fires, second)];
+        kept += [...after].filter((hit) => before.has(hit)).length;
+        all += after.size;
+      }
     }
-    expect(kept / all).toBeGreaterThan(0.7);
+    expect(kept / all).toBeGreaterThan(0.6);
     expect(kept / all).toBeLessThan(0.98);
     if (process.env.SHOW) console.log(`kept ${((100 * kept) / all).toFixed(0)}%`);
+  });
+
+  it('lets no horn stay longer than 32 bars at a time', () => {
+    const { barDuration } = new Sequencer(song);
+    for (let seed = 1; seed <= 10; seed++) {
+      const notes = play(seed, 256).filter((f) => f.channel === 'horns');
+      for (const clip of new Set(notes.map((f) => f.clip))) {
+        const bars = notes.filter((f) => f.clip === clip).map((f) => Math.floor(f.time / barDuration + 1e-6));
+        let since = bars[0];
+        bars.forEach((bar, i) => {
+          if (i && bar - bars[i - 1] > 32) since = bar; // back from a rest
+          expect(bar - since).toBeLessThan(32);
+        });
+      }
+    }
   });
 
   it('layers clips most of the time, but seldom past the voice limit', () => {
