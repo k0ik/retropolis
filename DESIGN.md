@@ -189,10 +189,10 @@ The audio clock is the only clock. Pictures follow it.
 
 1. The sequencer reports a hit about 120 ms ahead.
 2. The sound is scheduled on the audio clock, starting `onset` seconds into the buffer.
-3. A video element already paused at `onset` starts slightly early, to allow for the time `play()` takes.
+3. A video element already paused at `onset` starts slightly early, to allow for the time `play()` takes. How early is learned from how each hit turns out.
 4. The picture isn't drawn until the sound is heard, allowing for the device's output delay.
 
-A clip can overlap itself, so each needs a spare element. Elements are reused, and go back to `onset` when they finish.
+A clip can overlap itself, so each needs a spare element. Elements are reused, and go back to `onset` when they finish. Each one is played for a moment while loading, because some phones won't decode a frame until a video has played.
 
 **Correcting drift.** On every video frame, compare the picture's position with where the audio clock says it should be. `requestVideoFrameCallback` reports the exact frame on show; `currentTime` is the fallback.
 
@@ -202,11 +202,13 @@ A clip can overlap itself, so each needs a spare element. Elements are reused, a
 | 40–150 ms | Nudge the playback rate until it closes |
 | Over 150 ms | Seek |
 
-These are starting values for step 3 to test. If `<video>` can't start tightly enough, particularly on phones, the fallback is to decode frames with WebCodecs. Holding every frame in memory isn't an option: one 640×480 frame takes about 1.2 MB, so 19 clips of about 30 frames would need some 700 MB.
+In headless Chromium at 60 Hz, every frame on screen was within about 45 ms of its sound, including with the processor slowed four times. That was measured with a test film whose frames can be told apart by their brightness. Real phones still need checking, and the test bench reports its own sync there. If `<video>` can't start tightly enough on them, the fallback is to decode frames with WebCodecs. Holding every frame in memory isn't an option: one 640×480 frame takes about 1.2 MB, so 19 clips of about 30 frames would need some 700 MB.
 
-**Blending.** Live clips are drawn oldest first onto a black canvas with `screen`, so black is see-through and clips glow through each other. `lighten` is the alternative: it keeps whichever picture is brighter and never washes out, but looks harder. Step 3 shows both. If a clip's `black` is too grey, its levels are pulled down so its frame edge disappears.
+**Blending.** Live clips are drawn with WebGL, which also handles levels and upscaling cheaply. They go oldest first onto a black canvas with `screen`, so black is see-through and clips glow through each other. `lighten` is the alternative: it keeps whichever picture is brighter and never washes out, but looks harder. The test bench switches between them. Each clip's `black` is stretched down to true black first, so greyish film doesn't veil the clips beneath it.
 
 **Fit.** One rule covers portrait and landscape: the clip's centre square fills the screen's shorter side. In landscape the whole 4:3 frame shows with black on either side. In portrait the sides are cropped and the centre stays. `adjust.fit` can instead be `contain` (always show the whole frame) or `cover` (fill the screen), with `x`, `y` and `scale` for framing.
+
+**Volume.** Clips are brought to −18 LUFS using their measured loudness, but never so far that a peak passes −1 dBFS. The song's own gains apply on top. A limiter catches the peaks when several land together.
 
 **Voice limit.** At most 4 clips at once. A fifth removes the oldest clip that has passed its `fadeStart`, or the oldest of all if none has. Removal is a very short fade of sound and picture, so it doesn't click. The same short fade finishes any clip whose `tail` is above 0.
 
@@ -218,7 +220,7 @@ Each phase stops for Kirk's review.
 
 1. **Design and scaffold.** This document, `CLAUDE.md`, the project, and the sequencer with its tests.
 2. **Inventory.** A script measures every file in `footage/`, takes a thumbnail and writes the manifest. Done when there is a contact sheet and a proposed tempo.
-3. **Clip player.** One clip, then two overlapping. Done when sync and blending hold up in portrait and landscape.
+3. **Clip player.** A test bench that loops up to three clips over a bar, with a metronome, a blend switch and a sync readout. Done when sync and blending hold up in portrait and landscape.
 4. **First song.** The sequencer plays a Retropolis song from the manifest, with the voice limit, on Cloudflare.
 
 Later, perhaps: per-clip pitch shift, more songs, recording a run to video.
