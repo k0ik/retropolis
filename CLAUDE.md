@@ -1,0 +1,34 @@
+# Retropolis
+
+A browser piece that plays vintage film clips as the notes of a randomised step sequencer. Read `DESIGN.md` before changing behaviour, and update it in the same commit when a decision changes.
+
+## Commands
+
+- `npm run dev`: local server
+- `npm test`: Vitest, once
+- `npm run build`: type-check, then build to `dist/`
+- `npx wrangler deploy`: deploy `dist/` to Cloudflare Workers
+
+## Layout
+
+- `footage/`: Kirk's MP4s, and `manifest.json` from phase 2
+- `songs/`: song JSON
+- `src/sequencer/`: the song clock. Pure logic: no audio, DOM or footage.
+- `src/main.ts`: the page
+
+## Rules
+
+- Never push to `main` without asking Kirk. Work on a branch and open a pull request.
+- Work in the phases in `DESIGN.md`, and stop for review after each.
+- Never rename, re-encode or edit files in `footage/`. Clip ids come from filenames, odd spellings included.
+- Every clip needs a source and licence (public domain or CC0). Leave unknown ones blank and report them. Never guess.
+- In the manifest, scripts write `measured` and people write `source` and `adjust`.
+- `k0ik/musicbox` is the sibling project, "Coyote". It is read only from here. Share sequencer code and ideas, not its look, names or clip format.
+
+## Code
+
+- Vite, TypeScript and Vitest. No frameworks, and no runtime dependencies without asking.
+- The audio clock is the only clock. Never time music or picture with `setTimeout` or `Date`.
+- All randomness in a run goes through the sequencer's seeded `rng`, never `Math.random`, so a seed replays exactly.
+- New sequencer fields are optional, and leaving them out must keep the old behaviour. `sequencer.test.ts` came from musicbox and should keep passing unedited; new features are tested in `extensions.test.ts`.
+- British spelling in docs, comments and names (`licence`, `colour`).
