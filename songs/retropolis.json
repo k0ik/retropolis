@@ -87,7 +87,7 @@
       "slots": [
         { "step": 6, "pool": ["perc-cork-pop"], "varyChance": 0.12, "chance": 0.4 },
         { "step": 14, "pool": ["perc-cork-pop"], "varyChance": 0.12, "chance": 0.6 },
-        { "step": 30, "pool": ["perc-cork-pop"] }
+        { "step": 30, "pool": ["perc-cork-pop"], "varyChance": 0.12, "chance": 0.8 }
       ]
     },
     {
@@ -167,11 +167,11 @@
     }
   ],
   "sections": [
-    { "name": "leader", "bars": 8, "channels": { "car crashes": 0, "voices": 0, "stings": 0, "answers": 0 } },
-    { "name": "titles", "bars": 8, "channels": { "voices": 0, "stings": 0 } },
-    { "name": "feature", "bars": 16 },
+    { "name": "leader", "bars": 8, "channels": { "pops": 0, "car crashes": 0, "voices": 0, "stings": 0, "answers": 0 } },
+    { "name": "titles", "bars": 8, "channels": { "pops": 0.6, "voices": 0, "stings": 0 } },
+    { "name": "feature", "bars": 16, "channels": { "pops": 0.5 } },
     { "name": "interlude", "bars": 8, "channels": { "kick": 0, "snare": 0, "pops": 0, "car crashes": 0, "horns": 0.5 } },
-    { "name": "climax", "bars": 16 },
-    { "name": "reel change", "bars": 8, "channels": { "stings": 0, "voices": 0.6 } }
+    { "name": "climax", "bars": 16, "channels": { "pops": 0.6 } },
+    { "name": "reel change", "bars": 8, "channels": { "pops": 0.25, "stings": 0, "voices": 0.6 } }
   ]
 }
