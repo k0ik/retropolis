@@ -20,7 +20,7 @@ It shares a sequencer with its sibling, [musicbox](https://github.com/k0ik/music
 
 ## Footage and the manifest
 
-Clips live in `footage/` under Kirk's own filenames, `<category> - <name>.mp4`. They are black and white, 4:3, with sound, and mostly faded to black. The first 19 are 640×480 and sound for 0.4–1.7 s.
+Clips live in `footage/` under Kirk's own filenames, `<category> - <name>.mp4`. They are black and white, 4:3, with sound, and mostly faded to black. They are 640×480, and the first 19 sound for 0.4–1.7 s.
 
 **Ids come from filenames.** Lowercase the name, drop the extension, treat everything before the first hyphen as the category, and turn each run of other characters into one hyphen. So `perc - Kettle 2.mp4` becomes `perc-kettle-2`, and `sting-callaiope.mp4` becomes `sting-callaiope`. Spelling is never corrected, because songs refer to the id. Two files that give the same id, or an unknown category, stop the script with an error.
 
@@ -187,12 +187,12 @@ The audio clock is the only clock. Pictures follow it.
 
 **Starting a hit**
 
-1. The sequencer reports a hit about 120 ms ahead.
+1. The sequencer reports a hit 1.5 s ahead, and it borrows a video element.
 2. The sound is scheduled on the audio clock, starting `onset` seconds into the buffer.
 3. A video element already paused at `onset` starts slightly early, to allow for the time `play()` takes. How early is learned from how each hit turns out.
 4. The picture isn't drawn until the sound is heard, allowing for the device's output delay.
 
-A clip can overlap itself, so each needs a spare element. Elements are reused, and go back to `onset` when they finish. Each one is played for a moment while loading, because some phones won't decode a frame until a video has played.
+Browsers limit how many video elements a page may hold, to about 40 on some phones. So there are at most 16, shared by all the footage. A hit takes one that already holds its clip if it can, or else loads the clip into the one idle longest. That is why hits are reported so early. Each clip is played for a moment as it loads, because some phones won't decode a frame until a video has played.
 
 **Correcting drift.** On every video frame, compare the picture's position with where the audio clock says it should be. `requestVideoFrameCallback` reports the exact frame on show; `currentTime` is the fallback.
 
@@ -212,7 +212,7 @@ In headless Chromium at 60 Hz, every frame on screen was within about 45 ms of i
 
 **Voice limit.** At most 4 clips at once. A fifth removes the oldest clip that has passed its `fadeStart`, or the oldest of all if none has. Removal is a very short fade of sound and picture, so it doesn't click. The same short fade finishes any clip whose `tail` is above 0.
 
-In simulated runs of the first song, more than 4 clips are due under 1% of the time. The screen is black 16% of the time and shows one clip 46%, two 30% and three or more 7%.
+In simulated runs of the first song, more than 4 clips are due under 1% of the time. The screen is black about 17% of the time and shows one clip 48%, two 29% and three or more 6%.
 
 **The page.** A title card waits for a press, then there is nothing but film. Moving the mouse or tapping brings up pause, new run and full screen for a few seconds. Keys: space, R and F. The seed is in the address, so a run can be kept or shared.
 
@@ -240,7 +240,7 @@ Later, perhaps: per-clip pitch shift, more songs, recording a run to video.
 - [x] **Should kettle hits ring over each other, or cut each other off?** Neither: at 98 bpm each hit ends before the next.
 - [ ] **Is one clip on screen at a time enough?** If it feels empty, the picture could fade more slowly than the sound, holding its last frame, or the horns and stings could play more often.
 - [x] **Can a pool name a whole category?** Yes, as `"note:*"`.
-- [ ] **How much footage can one page hold?** Browsers limit the number of video elements, to about 40 on some phones, and the first song uses 35. Well before 30 clips, the player should load only the clips now in the slots.
+- [x] **How much footage can one page hold?** Video elements no longer limit it. Every clip is still downloaded at the start, about 8 MB for 32, so a much larger library should load in the background.
 - [ ] **Screen or lighten?** Screen for now.
 - [ ] **Should the title card have more of a silent-film look?** It is plain type for now.
 - [x] **Where are the clips from?** The first 19 all come from the Prelinger Archives on the Internet Archive, marked Public Domain there (Kirk, December 2026). Which film each came from isn't recorded.

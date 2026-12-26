@@ -1,61 +1,81 @@
 import type { LoadedClip } from './clip';
 import { correction, heardTime, type Lead } from './sync';
 
-/** One muted video element, waiting at its clip's onset or playing. */
+/** One muted video element. It can hold any clip, but only one at a time. */
 export class Film {
-  readonly video: HTMLVideoElement;
-  /** Paused on the right frame and free to use. */
+  readonly video = document.createElement('video');
+  /** Held by a voice, from when its hit is scheduled until it is over. */
+  taken = false;
+  /** Showing the right clip: waiting at its onset, or playing. */
   ready = false;
+  /** When it was last let go, to reuse the longest idle first. */
+  idleSince = 0;
   /** Seconds the picture was ahead of its sound, for each frame shown since `play`. */
   errors: number[] = [];
-  private loaded: LoadedClip;
+  loaded: LoadedClip | undefined;
+  private playing = false;
   private callback = 0;
+  /** Counts loads, so that a step belonging to an earlier clip is ignored. */
+  private turn = 0;
 
-  constructor(loaded: LoadedClip) {
-    this.loaded = loaded;
-    const v = document.createElement('video');
+  constructor() {
+    const v = this.video;
     v.muted = true;
     v.playsInline = true;
     v.preload = 'auto';
-    v.src = loaded.url;
-    this.video = v;
+    v.addEventListener('loadedmetadata', () => void this.wake());
+    v.addEventListener('seeked', () => {
+      if (!this.playing && this.loaded && v.currentSrc === this.loaded.url) this.ready = true;
+    });
+    v.addEventListener('error', () => console.error(`[retropolis] couldn't play ${this.loaded?.clip.file}`, v.error));
   }
 
-  /** Play a moment and stop, because some phones won't decode a frame until a video has played. */
-  async prime(): Promise<void> {
+  /** Take it for a clip, which is ready at once if it is the one already here. */
+  take(loaded: LoadedClip): void {
+    this.taken = true;
+    if (this.loaded === loaded) return;
+    this.turn++;
+    this.ready = false;
+    this.loaded = loaded;
+    this.video.src = loaded.url; // leads to loadedmetadata, then wake, then seeked
+  }
+
+  /** Let it go, and wait at the onset in case the same clip is wanted again. */
+  release(): void {
+    this.taken = false;
+    this.idleSince = performance.now();
+    this.errors = [];
     const v = this.video;
-    if (v.readyState < HTMLMediaElement.HAVE_METADATA) {
-      await new Promise<void>((done, fail) => {
-        v.addEventListener('loadedmetadata', () => done(), { once: true });
-        v.addEventListener('error', () => fail(new Error(`couldn't play ${this.loaded.clip.file}`)), { once: true });
-        v.load();
-      });
-    }
+    if (this.callback) v.cancelVideoFrameCallback(this.callback);
+    this.callback = 0;
+    if (!this.playing) return; // never used, so still at its onset or on its way there
+    this.playing = false;
+    this.ready = false;
+    v.pause();
+    v.playbackRate = 1;
+    this.rewind();
+  }
+
+  /** Play a moment first, because some phones won't decode a frame until a video has played. */
+  private async wake(): Promise<void> {
+    const turn = this.turn;
     try {
-      await v.play();
+      await this.video.play();
     } catch {
       // Not allowed to play yet. Seeking still loads the frame in most browsers.
     }
-    await this.rewind();
+    if (turn !== this.turn) return;
+    this.video.pause();
+    this.rewind();
   }
 
-  /** Go back to the onset and wait there. */
-  async rewind(): Promise<void> {
-    const v = this.video;
-    this.ready = false;
-    if (this.callback) v.cancelVideoFrameCallback(this.callback);
-    this.callback = 0;
-    v.pause();
-    v.playbackRate = 1;
-    await new Promise<void>((done) => {
-      v.addEventListener('seeked', () => done(), { once: true });
-      v.currentTime = this.loaded.onset;
-    });
-    this.ready = true;
+  private rewind(): void {
+    this.video.currentTime = this.loaded!.onset;
   }
 
   /** Stop or carry on, when the whole piece is paused. */
   hold(held: boolean): void {
+    if (!this.playing) return;
     if (held) this.video.pause();
     else this.video.play().catch(() => {});
   }
@@ -63,12 +83,13 @@ export class Film {
   /** Start moving, and keep in step with a sound that is heard from `startTime` on the audio clock. */
   play(ctx: AudioContext, startTime: number, lead: Lead): void {
     const v = this.video;
-    this.ready = false;
+    const { onset } = this.loaded!;
+    this.playing = true;
     this.errors = [];
-    v.play().catch(() => {}); // rejected if rewound before it began
+    v.play().catch(() => {}); // rejected if let go before it began
 
     const check = (position: number, perf: number) => {
-      const wanted = this.loaded.onset + heardTime(ctx, perf) - startTime;
+      const wanted = onset + heardTime(ctx, perf) - startTime;
       const error = position - wanted;
       if (!this.errors.length) lead.learn(error);
       this.errors.push(error);
@@ -89,7 +110,7 @@ export class Film {
       // Older browsers: check a few times a second against the coarser currentTime.
       const el = v as HTMLVideoElement;
       const poll = () => {
-        if (this.ready || el.paused) return el.removeEventListener('timeupdate', poll);
+        if (!this.playing) return el.removeEventListener('timeupdate', poll);
         check(el.currentTime, performance.now());
       };
       el.addEventListener('timeupdate', poll);
@@ -97,28 +118,26 @@ export class Film {
   }
 }
 
-/** Hands out films, keeping a spare of each clip ready so it can overlap itself. */
+/**
+ * The page's video elements. Browsers limit how many there may be (about 40 on
+ * some phones), so there are a few, and each hit borrows one ahead of time.
+ */
 export class FilmStore {
-  private films = new Map<LoadedClip, Film[]>();
+  private films: Film[] = [];
+  private max: number;
 
-  async prepare(loaded: LoadedClip, copies: number): Promise<void> {
-    const have = this.films.get(loaded) ?? [];
-    this.films.set(loaded, have);
-    const fresh = Array.from({ length: Math.max(0, copies - have.length) }, () => new Film(loaded));
-    have.push(...fresh);
-    await Promise.all(fresh.map((f) => f.prime()));
+  constructor(max = 16) {
+    this.max = max;
   }
 
-  /** A film waiting at its onset, or undefined if every copy is busy. */
+  /** Borrow a film for a clip, preferably one that already holds it. undefined if all are out. */
   take(loaded: LoadedClip): Film | undefined {
-    const films = this.films.get(loaded) ?? [];
-    const film = films.find((f) => f.ready);
-    if (film) film.ready = false;
-    // This hit goes without a picture. Make sure the next one doesn't.
-    else {
-      console.warn(`[retropolis] no film of ${loaded.clip.id} was free`);
-      void this.prepare(loaded, films.length + 1);
-    }
+    const idle = this.films.filter((f) => !f.taken);
+    let film = idle.find((f) => f.loaded === loaded && f.ready) ?? idle.find((f) => f.loaded === loaded);
+    if (!film && this.films.length < this.max) this.films.push((film = new Film()));
+    film ??= idle.sort((a, b) => a.idleSince - b.idleSince)[0];
+    if (!film) console.warn(`[retropolis] every film was out, so ${loaded.clip.id} has no picture`);
+    film?.take(loaded);
     return film;
   }
 }

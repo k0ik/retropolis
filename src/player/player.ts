@@ -8,6 +8,9 @@ import { Voice } from './voice';
 /** Lifts the whole mix, which is mostly one clip at a time and so comes out quiet. */
 const LOUDNESS = 1.6;
 
+/** How far ahead to fire clips, in seconds, so their films have time to load. */
+export const NOTICE = 1.5;
+
 /** Plays clips on the audio clock and draws them. */
 export class Player {
   readonly ctx: AudioContext;
@@ -34,14 +37,7 @@ export class Player {
     this.out.connect(limiter).connect(ctx.destination);
   }
 
-  /** Get a clip's films ready. Do this before firing it. */
-  prepare(loaded: LoadedClip): Promise<void> {
-    // Browsers limit how many videos a page may hold (about 40 on some phones).
-    // Vocals are too far apart to overlap themselves; the rest get a spare.
-    return this.films.prepare(loaded, loaded.clip.category === 'vocal' ? 1 : 2);
-  }
-
-  /** Play a clip with its onset at `when` on the audio clock. Give it 100 ms of notice or so. */
+  /** Play a clip with its onset at `when` on the audio clock. Its film loads meanwhile, so give it NOTICE. */
   fire(loaded: LoadedClip, when: number, level = 1): Voice {
     makeWay(this.voices, when)?.cut(when);
     const voice = new Voice(this.ctx, loaded, this.films, when, level, this.out);

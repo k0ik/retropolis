@@ -1,5 +1,5 @@
 import { clipById, clips, fetchClip } from './clips/library';
-import { loadClip, SyncMeter, type Blend, type LoadedClip, type Player, type Voice } from './player';
+import { loadClip, NOTICE, SyncMeter, type Blend, type LoadedClip, type Player, type Voice } from './player';
 
 /**
  * The test bench: loops up to three clips over one bar, each starting on its
@@ -33,11 +33,7 @@ export async function startBench(player: Player): Promise<void> {
     if (!p) {
       const clip = clipById(id);
       if (!clip) return Promise.reject(new Error(`there is no clip called "${id}"`));
-      p = fetchClip(clip).then(async (bytes) => {
-        const loaded = await loadClip(ctx, clip, bytes);
-        await player.prepare(loaded);
-        return loaded;
-      });
+      p = fetchClip(clip).then((bytes) => loadClip(ctx, clip, bytes));
       loading.set(id, p);
     }
     return p;
@@ -99,13 +95,13 @@ export async function startBench(player: Player): Promise<void> {
     osc.stop(when + 0.05);
   };
 
-  const start = ctx.currentTime + 0.2;
+  const start = ctx.currentTime + 1;
   let beat = 0;
   const schedule = () => {
     player.tidy();
     if (ctx.state !== 'running' || document.hidden) return;
     const now = ctx.currentTime;
-    for (; start + beat * BEAT < now + 0.25; beat++) {
+    for (; start + beat * BEAT < now + NOTICE; beat++) {
       const when = start + beat * BEAT;
       if (when < now) continue; // passed while the page was hidden
       const inBar = beat % BEATS_PER_BAR;

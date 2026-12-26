@@ -45,9 +45,9 @@ export class Voice {
 
   /** Call every frame. Starts the picture just early enough to be moving on time. */
   update(ctx: AudioContext, heard: number, lead: Lead): void {
-    if (this.started || heard < this.startTime - lead.seconds) return;
+    if (this.started || !this.film?.ready || heard < this.startTime - lead.seconds) return;
     this.started = true;
-    this.film?.play(ctx, this.startTime, lead);
+    this.film.play(ctx, this.startTime, lead);
   }
 
   hold(held: boolean): void {
@@ -66,7 +66,7 @@ export class Voice {
   /** Cut it off at `when` with a short fade of sound and picture, or drop it if it hasn't begun. */
   cut(when: number, fade = 0.06): void {
     if (when <= this.startTime) {
-      this.cutTime = this.endTime = this.startTime;
+      this.cutTime = this.endTime = -Infinity;
       this.source.stop();
       return;
     }
@@ -85,6 +85,6 @@ export class Voice {
   release(): void {
     this.source.disconnect();
     this.gain.disconnect();
-    void this.film?.rewind();
+    this.film?.release();
   }
 }

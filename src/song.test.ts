@@ -53,7 +53,7 @@ describe('makeWay', () => {
 describe('the Retropolis song', () => {
   it('names only clips that exist, and uses all the footage', () => {
     const warn = vi.spyOn(console, 'warn');
-    const used = new Set([1, 2, 3].flatMap((seed) => play(seed, 224).map((f) => f.clip)));
+    const used = new Set([1, 2, 3, 4, 5, 6].flatMap((seed) => play(seed, 224).map((f) => f.clip)));
     expect(warn).not.toHaveBeenCalled();
     expect([...used].sort()).toEqual(clips.map((c) => c.id).sort());
   });

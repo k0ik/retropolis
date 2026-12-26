@@ -1,6 +1,6 @@
 export { clipLength, loadClip, type LoadedClip } from './clip';
 export { SyncMeter } from './meter';
-export { Player } from './player';
+export { NOTICE, Player } from './player';
 export { Screen, type Blend } from './screen';
 export { MAX_VOICES } from './limit';
 export { heardTime } from './sync';

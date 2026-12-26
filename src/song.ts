@@ -37,9 +37,7 @@ export async function startSong(player: Player, onProgress: (done: number, total
   const library = new Map<string, LoadedClip>();
   await Promise.all(
     songClips.map(async (clip) => {
-      const loaded = await loadClip(ctx, clip, await (files.get(clip) ?? fetchClip(clip)));
-      await player.prepare(loaded);
-      library.set(clip.id, loaded);
+      library.set(clip.id, await loadClip(ctx, clip, await (files.get(clip) ?? fetchClip(clip))));
       onProgress(++done, songClips.length);
     }),
   );
@@ -50,7 +48,7 @@ export async function startSong(player: Player, onProgress: (done: number, total
   const begin = (seed: number) => {
     player.stop();
     run = new SongPlayer(player, song, library, seed);
-    run.start(ctx.currentTime + 0.4);
+    run.start(ctx.currentTime + 1); // a breath of black, while the first films load
     const url = new URL(location.href);
     url.searchParams.set('seed', String(seed));
     history.replaceState(null, '', url);

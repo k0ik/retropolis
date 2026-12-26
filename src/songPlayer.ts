@@ -1,4 +1,4 @@
-import { clipLength, heardTime, type LoadedClip, type Player, type Voice } from './player';
+import { clipLength, heardTime, NOTICE, type LoadedClip, type Player, type Voice } from './player';
 import { mulberry32, Sequencer, type SeqEvent, type Song } from './sequencer';
 
 type SectionStart = Extract<SeqEvent, { type: 'section' }>;
@@ -38,7 +38,7 @@ export class SongPlayer {
     const { ctx } = this.player;
     if (ctx.state !== 'running') return;
     // Timers in a hidden tab slow to about one a second, so look further ahead.
-    const ahead = document.hidden ? 1.5 : 0.25;
+    const ahead = document.hidden ? NOTICE + 1 : NOTICE;
     this.seq.scheduleUntil(ctx.currentTime + ahead, ctx.currentTime);
   }
 
