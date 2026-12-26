@@ -1,0 +1,8 @@
+// Cloudflare Workers static-assets deploy: serves the Vite build in ./dist.
+{
+  "name": "retropolis",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
