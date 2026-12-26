@@ -1,0 +1,75 @@
+{
+  "id": "sketch",
+  "bpm": 94,
+  "swing": { "unit": 8, "amount": 0.55 },
+  "channels": [
+    {
+      "name": "kettle",
+      "varyEveryBars": 4,
+      "slots": [
+        { "step": 0, "pool": ["perc-kettle-a", "perc-kettle-b"], "varyChance": 0.4, "gain": 1 },
+        { "step": 4, "pool": ["perc-kettle-b", "perc-kettle-c", "perc-kettle-a"], "gain": 0.75 },
+        { "step": 8, "pool": ["perc-kettle-c", "perc-kettle-a", "perc-kettle-b"], "gain": 0.85 },
+        { "step": 12, "pool": ["perc-kettle-b", "perc-kettle-c", "perc-kettle-a"], "gain": 0.75 },
+        { "step": 12, "pool": ["perc-roll-a", "perc-roll-b"], "fillEvery": 4, "chance": 0.5, "gain": 0.8 },
+        { "step": 8, "pool": ["perc-roll-b", "perc-roll-a"], "fillEvery": 8, "chance": 0.85, "gain": 0.9 }
+      ]
+    },
+    {
+      "name": "horns",
+      "bars": 2,
+      "gain": 0.8,
+      "varyEveryBars": 4,
+      "slots": [
+        { "step": 6, "pool": ["note-horn-a", "note-horn-b", null], "chance": 0.3 },
+        { "step": 10, "pool": ["note-horn-b", "note-horn-c", null], "chance": 0.35 },
+        { "step": 14, "pool": ["note-horn-c", "note-horn-a", null], "chance": 0.45 },
+        { "step": 18, "pool": ["note-horn-a", "note-horn-c"], "chance": 0.5 },
+        { "step": 22, "pool": ["note-horn-b", "note-horn-a"], "chance": 0.5 },
+        { "step": 24, "pool": ["note-horn-c", "note-horn-b", null], "chance": 0.3 },
+        { "step": 26, "pool": ["note-horn-b", "note-horn-c", null], "chance": 0.45 },
+        { "step": 30, "pool": ["note-horn-a", "note-horn-b", null], "chance": 0.4, "gain": 0.8 }
+      ]
+    },
+    {
+      "name": "voices",
+      "bars": 4,
+      "choke": true,
+      "group": "lead",
+      "varyEveryBars": 4,
+      "slots": [
+        { "step": 32, "pool": ["vocal-a", "vocal-b"], "varyChance": 0.8, "chance": 0.35 },
+        { "step": 56, "pool": ["vocal-b", "vocal-a"], "varyChance": 0.8, "chance": 0.25 }
+      ]
+    },
+    {
+      "name": "stings",
+      "bars": 4,
+      "choke": true,
+      "group": "lead",
+      "gain": 0.9,
+      "varyEveryBars": 8,
+      "slots": [
+        { "step": 0, "pool": ["sting-a", "sting-b", "sting-c"], "varyChance": 0.6, "chance": 0.85 },
+        { "step": 32, "pool": ["sting-b", "sting-a", null], "varyChance": 0.6, "chance": 0.7 },
+        { "step": 48, "pool": [null, "sting-c"], "varyChance": 0.4, "chance": 0.6 }
+      ]
+    },
+    {
+      "name": "scratches",
+      "bars": 8,
+      "gain": 0.6,
+      "varyEveryBars": 8,
+      "slots": [{ "step": 0, "pool": ["fx-crackle", "fx-scratch"], "chance": 0.8 }],
+      "random": { "pool": ["fx-scratch", "fx-crackle"], "chancePerBar": 0.15, "gain": 0.7 }
+    }
+  ],
+  "sections": [
+    { "name": "leader", "bars": 8, "channels": { "horns": 0, "voices": 0, "stings": 0 } },
+    { "name": "titles", "bars": 8, "channels": { "voices": 0, "stings": 0 } },
+    { "name": "feature", "bars": 16, "channels": { "voices": 0.4 } },
+    { "name": "interlude", "bars": 8, "channels": { "kettle": 0, "horns": 0.3, "voices": 1 } },
+    { "name": "climax", "bars": 16 },
+    { "name": "reel change", "bars": 8, "channels": { "horns": 0.4, "voices": 0.5, "stings": 0 } }
+  ]
+}
