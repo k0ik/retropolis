@@ -76,6 +76,31 @@
       "adjust": {}
     },
     {
+      "id": "note-night-sky",
+      "file": "note - night sky.mp4",
+      "category": "note",
+      "source": {
+        "collection": "Prelinger Archives, Internet Archive",
+        "title": "",
+        "url": "",
+        "licence": "public-domain"
+      },
+      "measured": {
+        "duration": 1.28,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0,
+        "fadeStart": 1.134,
+        "end": 1.268,
+        "loudness": -31.2,
+        "peak": -21.3,
+        "black": 0.157,
+        "tail": 0.037
+      },
+      "adjust": {}
+    },
+    {
       "id": "note-struggles",
       "file": "note - struggles.mp4",
       "category": "note",
@@ -105,10 +130,10 @@
       "file": "perc - door slam.mp4",
       "category": "perc",
       "source": {
-        "collection": "",
+        "collection": "Prelinger Archives, Internet Archive",
         "title": "",
         "url": "",
-        "licence": ""
+        "licence": "public-domain"
       },
       "measured": {
         "duration": 0.917,
@@ -253,6 +278,58 @@
       "adjust": {}
     },
     {
+      "id": "perc-red-crash-two",
+      "file": "perc - red crash two.mp4",
+      "category": "perc",
+      "source": {
+        "collection": "Prelinger Archives, Internet Archive",
+        "title": "",
+        "url": "",
+        "licence": "public-domain"
+      },
+      "measured": {
+        "duration": 0.576,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0.015,
+        "fadeStart": 0.39,
+        "end": 0.49,
+        "loudness": -28.8,
+        "peak": -15,
+        "black": 0.039,
+        "tail": 0
+      },
+      "adjust": {}
+    },
+    {
+      "id": "perc-snare-roll",
+      "file": "perc - snare roll.mp4",
+      "category": "perc",
+      "source": {
+        "collection": "Prelinger Archives, Internet Archive",
+        "title": "",
+        "url": "",
+        "licence": "public-domain"
+      },
+      "measured": {
+        "duration": 2.389,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0,
+        "fadeStart": 2.069,
+        "end": 2.369,
+        "loudness": -28.4,
+        "peak": -9.1,
+        "black": 0.757,
+        "tail": 0.034
+      },
+      "adjust": {
+        "onset": 0.295
+      }
+    },
+    {
       "id": "perc-truck-kettles",
       "file": "perc - truck kettles.mp4",
       "category": "perc",
@@ -353,6 +430,31 @@
       "adjust": {}
     },
     {
+      "id": "sting-death-horns",
+      "file": "sting - death horns.mp4",
+      "category": "sting",
+      "source": {
+        "collection": "Prelinger Archives, Internet Archive",
+        "title": "",
+        "url": "",
+        "licence": "public-domain"
+      },
+      "measured": {
+        "duration": 5.29,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0.015,
+        "fadeStart": 5.13,
+        "end": 5.225,
+        "loudness": -28.9,
+        "peak": -18.2,
+        "black": 0.02,
+        "tail": 0
+      },
+      "adjust": {}
+    },
+    {
       "id": "sting-iron-horns",
       "file": "sting - iron horns.mp4",
       "category": "sting",
@@ -428,6 +530,31 @@
       "adjust": {}
     },
     {
+      "id": "sting-planet-horns",
+      "file": "sting - planet horns.mp4",
+      "category": "sting",
+      "source": {
+        "collection": "Prelinger Archives, Internet Archive",
+        "title": "",
+        "url": "",
+        "licence": "public-domain"
+      },
+      "measured": {
+        "duration": 1.877,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0,
+        "fadeStart": 1.735,
+        "end": 1.835,
+        "loudness": -28,
+        "peak": -16.7,
+        "black": 0.008,
+        "tail": 0.005
+      },
+      "adjust": {}
+    },
+    {
       "id": "sting-pondering-reeds",
       "file": "sting - pondering reeds.mp4",
       "category": "sting",
@@ -474,6 +601,56 @@
         "peak": -11.4,
         "black": 0.114,
         "tail": 0.028
+      },
+      "adjust": {}
+    },
+    {
+      "id": "sting-screech-1",
+      "file": "sting - screech 1.mp4",
+      "category": "sting",
+      "source": {
+        "collection": "Prelinger Archives, Internet Archive",
+        "title": "",
+        "url": "",
+        "licence": "public-domain"
+      },
+      "measured": {
+        "duration": 2.218,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0.005,
+        "fadeStart": 2.135,
+        "end": 2.202,
+        "loudness": -25.9,
+        "peak": -18.8,
+        "black": 0.024,
+        "tail": 0.046
+      },
+      "adjust": {}
+    },
+    {
+      "id": "sting-screech-two",
+      "file": "sting - screech two.mp4",
+      "category": "sting",
+      "source": {
+        "collection": "Prelinger Archives, Internet Archive",
+        "title": "",
+        "url": "",
+        "licence": "public-domain"
+      },
+      "measured": {
+        "duration": 1.685,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0.14,
+        "fadeStart": 1.502,
+        "end": 1.605,
+        "loudness": -26.2,
+        "peak": -19.1,
+        "black": 0.016,
+        "tail": 0
       },
       "adjust": {}
     },
@@ -628,6 +805,31 @@
       "adjust": {}
     },
     {
+      "id": "sting-trumpet-car",
+      "file": "sting - trumpet car.mp4",
+      "category": "sting",
+      "source": {
+        "collection": "Prelinger Archives, Internet Archive",
+        "title": "",
+        "url": "",
+        "licence": "public-domain"
+      },
+      "measured": {
+        "duration": 0.938,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0,
+        "fadeStart": 0.79,
+        "end": 0.934,
+        "loudness": -29.1,
+        "peak": -19.2,
+        "black": 0.043,
+        "tail": 0.021
+      },
+      "adjust": {}
+    },
+    {
       "id": "sting-trumpet-moose",
       "file": "sting - trumpet moose.mp4",
       "category": "sting",
@@ -724,6 +926,56 @@
         "peak": -10.1,
         "black": 0.031,
         "tail": 0.07
+      },
+      "adjust": {}
+    },
+    {
+      "id": "vocal-car-wah",
+      "file": "vocal - car wah.mp4",
+      "category": "vocal",
+      "source": {
+        "collection": "Prelinger Archives, Internet Archive",
+        "title": "",
+        "url": "",
+        "licence": "public-domain"
+      },
+      "measured": {
+        "duration": 0.704,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0,
+        "fadeStart": 0.655,
+        "end": 0.701,
+        "loudness": -28,
+        "peak": -14.2,
+        "black": 0.012,
+        "tail": 0.06
+      },
+      "adjust": {}
+    },
+    {
+      "id": "vocal-children-of-god",
+      "file": "vocal - children of god.mp4",
+      "category": "vocal",
+      "source": {
+        "collection": "Prelinger Archives, Internet Archive",
+        "title": "",
+        "url": "",
+        "licence": "public-domain"
+      },
+      "measured": {
+        "duration": 1.578,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0,
+        "fadeStart": 1.2,
+        "end": 1.535,
+        "loudness": -28.6,
+        "peak": -14.8,
+        "black": 0.008,
+        "tail": 0.002
       },
       "adjust": {}
     },

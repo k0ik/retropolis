@@ -4,8 +4,8 @@ import { prefetchSong, startSong } from './song';
 
 /**
  * ?seed=1234 replays a run, ?blend=lighten changes the blend, ?greys leaves
- * each clip's black as it is, ?sync shows how well picture and sound agree, and
- * ?bench opens the test bench.
+ * each clip's black as it is, ?mono shows colour clips in black and white, ?sync
+ * shows how well picture and sound agree, and ?bench opens the test bench.
  */
 const params = new URLSearchParams(location.search);
 const bench = params.has('bench');
@@ -25,6 +25,7 @@ button.addEventListener('click', async () => {
     const blend: Blend = params.get('blend') === 'lighten' ? 'lighten' : 'screen';
     screen.blend = blend;
     screen.deepBlack = !params.has('greys');
+    screen.mono = params.has('mono');
     const player = new Player(ctx, screen);
     if (bench) await startBench(player);
     else await startSong(player, (done, total) => (hint.textContent = `Loading ${done} of ${total}`));

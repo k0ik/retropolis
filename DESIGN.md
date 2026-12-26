@@ -4,7 +4,7 @@
 
 Retropolis is a browser piece that plays short vintage film clips as the notes of a randomised step sequencer. Each clip is a sound and its picture together: a kettle drum being struck, a horn player's single note, a line of speech. The sequencer fires them on a beat grid, and every few bars any slot may swap its clip for another from its pool. The piece runs forever, is never the same twice, and always keeps time.
 
-The model is the generative Flash music video of the 1990s, rebuilt with found footage. The pictures are black and white, full screen, and glow through one another like multiple exposures.
+The model is the generative Flash music video of the 1990s, rebuilt with found footage. The pictures are mostly black and white, with bursts of colour, full screen, and glow through one another like multiple exposures.
 
 It shares a sequencer with its sibling, [musicbox](https://github.com/k0ik/musicbox) ("Coyote"), and nothing else. Coyote draws hand-keyframed vector shapes. Retropolis has its own look, names and clip format.
 
@@ -20,7 +20,7 @@ It shares a sequencer with its sibling, [musicbox](https://github.com/k0ik/music
 
 ## Footage and the manifest
 
-Clips live in `footage/` under Kirk's own filenames, `<category> - <name>.mp4`. They are black and white, 4:3, with sound, and mostly faded to black. They are 640×480, and the first 19 sound for 0.4–1.7 s.
+Clips live in `footage/` under Kirk's own filenames, `<category> - <name>.mp4`. They are 4:3, with sound, and mostly faded to black. Most are black and white. The December 2026 cartoon clips are in colour, and are shown that way. They are 640×480, and the first 19 sound for 0.4–1.7 s.
 
 **Ids come from filenames.** Lowercase the name, drop the extension, treat everything before the first hyphen as the category, and turn each run of other characters into one hyphen. So `perc - Kettle 2.mp4` becomes `perc-kettle-2`, and `sting-callaiope.mp4` becomes `sting-callaiope`. Spelling is never corrected, because songs refer to the id. Two files that give the same id, or an unknown category, stop the script with an error.
 
@@ -80,15 +80,17 @@ The clips aren't tuned or tempo-matched, so the music can't lean on harmony. It 
 
 **Kettle (perc): the clock.** Quarter notes, always there except when a whole section drops it. The four kettle clips are a sequence: each adds another pair of headlights in the dark. So they start as beats 1, 2, 3 and 4, and a bar fills up as it plays. Swaps then shuffle the order, but each beat favours its own kettle, so the sequence keeps coming home. Beat 1 is loudest, beat 3 a little less, and beats 2 and 4 are softer, which makes a slow march instead of a metronome. Rolls are only ever fills: from beat 3, at the end of about half the 4-bar phrases and most 8-bar ones, where the longer truck roll is favoured. A roll takes over the kettle until the bar line, then the downbeat lands on a fresh hit.
 
-**Echoes (perc): the push.** Quieter kettles on the off-beats, over a two-bar pattern, each with a 30–75% chance. They ring over the main kettle and fill the gaps between beats. The leader leaves them out, so the opening is still just headlights.
+**Echoes (perc): the push.** Quieter kettles on the off-beats, over a two-bar pattern, each with a 20–45% chance. They ring over the main kettle and fill the gaps between beats. The leader leaves them out, so the opening is still just headlights.
 
 **Door (perc): the punctuation.** A car door slams on beat 4, usually at the end of the four-bar cycle and about half the time at its middle. It lands like a snare and answers the kettle's roll. It waits for the feature section to appear. The clip creaks for 0.15 s before the slam, so its `adjust.onset` skips to the slam itself.
+
+**Snare and crash (perc): the hinge.** In the last bar of an 8-bar phrase, a snare roll often builds under everything, and a red crash usually lands on the next downbeat. A crash sometimes marks the middle of the phrase too. The roll fills the bar almost exactly. It has two accents about two beats apart, and its `adjust.onset` puts them within about 0.03 s of beats 1 and 3.
 
 **Horns (note): the loose figure.** A two-bar pattern on the beat, each hit with a 40–75% chance of sounding. Each horn clip is a double note, so its second note supplies the off-beat. The first bar is sparser and the second busier, so figures lean towards the next downbeat. Beat 1 of both bars stays empty to leave room for a sting. Because the pattern is fixed and only the chances vary, figures sound related without repeating. A new horn cuts off the last, as one player would.
 
 **Stings: the melody.** One on most downbeats, over a four-bar cycle. They ring on over each other. The last bar of the cycle sometimes rests.
 
-**Answers (sting): the second line.** Quieter stings on beat 3, so they land over the tail of the downbeat's sting. This is most of the layering.
+**Answers (sting): the second line.** Quieter stings on beat 3, so they land over the tail of the downbeat's sting. This is most of the layering. `sting-death-horns` lasts 5.2 s, so only the main stings play it, and less often.
 
 **Vocals: the singer.** On beat 3 of the second bar and beat 1 of the fourth, about half the time. A voice takes the answers' place, so it has only the main sting to compete with. Speech is most striking when the band stops, so one section drops the kettle and gives the voice the floor.
 
@@ -99,7 +101,7 @@ The clips aren't tuned or tempo-matched, so the music can't lean on harmony. It 
 | Section | Bars | What plays |
 | --- | --- | --- |
 | Leader | 4 | Kettle and scratches |
-| Titles | 4 | Echoes and horns join |
+| Titles | 4 | Echoes and horns join, with a snare roll into the feature |
 | Feature | 16 | Stings and the door join, usually answers and voices |
 | Interlude | 8 | No main kettle: voices, stings, answers and echoes, perhaps horns |
 | Climax | 16 | Everything |
@@ -112,7 +114,7 @@ At 112 bpm that is 56 bars, or 2 minutes exactly.
 - Both horn clips are double notes, about 0.305 s apart. At 98 bpm that was exactly an eighth note. At 112 bpm it is 57% of a beat, so the swing is set to match and the second note still lands on the grid. That only works for horns that start on a beat, so they all do.
 - **If the tempo changes, change the swing with it:** `amount` = 0.305 × bpm ÷ 60. Straight is 98 bpm, and full triplet swing is about 131.
 - The four kettle hits sound for 0.42–0.60 s. A beat is 0.54 s, so the longest now runs slightly into the next.
-- Stings sound for 0.87–2.79 s, 1.29 s in the middle. A half note is 1.07 s, so most are still sounding when an answer lands.
+- Stings sound for 0.87–2.79 s, 1.31 s in the middle, apart from `sting-death-horns` at 5.2 s. A half note is 1.07 s, so most are still sounding when an answer lands.
 
 The rolls run longer than their fill: the truck roll lasts 1.39 s, about two and a half beats, so from beat 3 it spills into the downbeat.
 
@@ -211,7 +213,7 @@ Browsers limit how many video elements a page may hold, to about 40 on some phon
 
 In headless Chromium at 60 Hz, every frame on screen was within about 45 ms of its sound, including with the processor slowed four times. That was measured with a test film whose frames can be told apart by their brightness. Real phones still need checking, and the test bench reports its own sync there. If `<video>` can't start tightly enough on them, the fallback is to decode frames with WebCodecs. Holding every frame in memory isn't an option: one 640×480 frame takes about 1.2 MB, so 19 clips of about 30 frames would need some 700 MB.
 
-**Blending.** Live clips are drawn with WebGL, which also handles levels and upscaling cheaply. They go oldest first onto a black canvas with `screen`, so black is see-through and clips glow through each other. `lighten` is the alternative: it keeps whichever picture is brighter and never washes out, but looks harder. The test bench switches between them. Each clip's `black` is stretched down to true black first, so greyish film doesn't veil the clips beneath it.
+**Blending.** Live clips are drawn with WebGL, which also handles levels and upscaling cheaply. They go oldest first onto a black canvas with `screen`, so black is see-through and clips glow through each other. `lighten` is the alternative: it keeps whichever picture is brighter and never washes out, but looks harder. The test bench switches between them. Each clip's `black` is stretched down to true black first, so greyish film doesn't veil the clips beneath it. That stops at 0.3: a clip with nothing darker, such as the snare roll on its pale pink ground, is a bright picture and stays one. It washes over whatever is beneath it.
 
 **Fit.** One rule covers portrait and landscape: the clip's centre square fills the screen's shorter side. In landscape the whole 4:3 frame shows with black on either side. In portrait the sides are cropped and the centre stays. `adjust.fit` can instead be `contain` (always show the whole frame) or `cover` (fill the screen), with `x`, `y` and `scale` for framing.
 
@@ -219,7 +221,7 @@ In headless Chromium at 60 Hz, every frame on screen was within about 45 ms of i
 
 **Voice limit.** At most 4 clips at once. A fifth removes the oldest clip that has passed its `fadeStart`, or the oldest of all if none has. Removal is a very short fade of sound and picture, so it doesn't click. The same short fade finishes any clip whose `tail` is above 0.
 
-In simulated runs of the first song, more than 4 clips are due about 6% of the time. The screen is black 3% of the time and shows one clip 18%, two 28%, three 29% and four or more 23%.
+In simulated runs of the first song, more than 4 clips are due about 8% of the time. The screen is black 3% of the time and shows one clip 18%, two 26%, three 28% and four or more 24%.
 
 **The page.** A title card waits for a press, then there is nothing but film. Moving the mouse or tapping brings up pause, new run and full screen for a few seconds. Keys: space, R and F. The seed is in the address, so a run can be kept or shared.
 
@@ -228,6 +230,7 @@ In simulated runs of the first song, more than 4 clips are due about 6% of the t
 | `?seed=1234` | Replays a run |
 | `?blend=lighten` | Changes the blend |
 | `?greys` | Leaves each clip's black as it is |
+| `?mono` | Shows the colour clips in black and white |
 | `?sync` | Shows how well picture and sound agree |
 | `?bench` | Opens the test bench |
 
@@ -247,8 +250,8 @@ Later, perhaps: per-clip pitch shift, more songs, recording a run to video.
 - [x] **Should kettle hits ring over each other, or cut each other off?** Ring. The overlap is part of the layering.
 - [x] **Is one clip on screen at a time enough?** No. Kirk found it sparse, so the song is faster and denser. Fading the picture more slowly than the sound is still untried.
 - [x] **Can a pool name a whole category?** Yes, as `"note:*"`.
-- [x] **How much footage can one page hold?** Video elements no longer limit it. Every clip is still downloaded at the start, about 8 MB for 32, so a much larger library should load in the background.
+- [x] **How much footage can one page hold?** Video elements no longer limit it. Every clip is still downloaded at the start, about 15 MB for 43, so a much larger library should load in the background.
 - [ ] **Screen or lighten?** Screen for now.
 - [ ] **Should the title card have more of a silent-film look?** It is plain type for now.
-- [x] **Where are the clips from?** The first 19 all come from the Prelinger Archives on the Internet Archive, marked Public Domain there (Kirk, December 2026). The 13 added next have the same source. Which film each came from isn't recorded.
+- [x] **Where are the clips from?** They all come from the Prelinger Archives on the Internet Archive, marked Public Domain there (Kirk, December 2026). Which film each came from isn't recorded.
 - [ ] **Where will it live?** A `workers.dev` address, or a domain of its own?
