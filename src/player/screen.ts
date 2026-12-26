@@ -66,7 +66,7 @@ export class Screen {
     for (const voice of voices) {
       const video = voice.film?.video;
       const brightness = voice.brightness(heard);
-      if (!video || brightness <= 0 || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) continue;
+      if (!voice.film?.ready || !video || brightness <= 0 || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) continue;
       const { measured, adjust } = voice.loaded.clip;
       const p = place({ width, height }, measured, adjust);
       this.useTexture(video);

@@ -20,7 +20,7 @@ It shares a sequencer with its sibling, [musicbox](https://github.com/k0ik/music
 
 ## Footage and the manifest
 
-Clips live in `footage/` under Kirk's own filenames, `<category> - <name>.mp4`. They are black and white, 4:3, with sound, and mostly faded to black. The first 19 are 640×480 and sound for 0.4–1.7 s.
+Clips live in `footage/` under Kirk's own filenames, `<category> - <name>.mp4`. They are black and white, 4:3, with sound, and mostly faded to black. They are 640×480, and the first 19 sound for 0.4–1.7 s.
 
 **Ids come from filenames.** Lowercase the name, drop the extension, treat everything before the first hyphen as the category, and turn each run of other characters into one hyphen. So `perc - Kettle 2.mp4` becomes `perc-kettle-2`, and `sting-callaiope.mp4` becomes `sting-callaiope`. Spelling is never corrected, because songs refer to the id. Two files that give the same id, or an unknown category, stop the script with an error.
 
@@ -78,9 +78,9 @@ A later `adjust.pitch`, in semitones, can be added without changing anything els
 
 The clips aren't tuned or tempo-matched, so the music can't lean on harmony. It has to come from pulse, density, silence and call and response.
 
-**Kettle (perc): the clock.** Quarter notes, always there except when a whole section drops it. The four kettle clips are a sequence: each adds another pair of headlights in the dark. So they start as beats 1, 2, 3 and 4, and a bar fills up as it plays. Swaps then shuffle the order, and the sequence reads as home when it comes back. Beat 1 is loudest, beat 3 a little less, and beats 2 and 4 are softer, which makes a slow march instead of a metronome. Rolls are only ever fills: a short one on beat 4 at the end of some 4-bar phrases, and a longer one from beat 3 at the end of most 8-bar phrases. A roll takes over the kettle until the bar line, then the downbeat lands on a fresh hit.
+**Kettle (perc): the clock.** Quarter notes, always there except when a whole section drops it. The four kettle clips are a sequence: each adds another pair of headlights in the dark. So they start as beats 1, 2, 3 and 4, and a bar fills up as it plays. Swaps then shuffle the order, but each beat favours its own kettle, so the sequence keeps coming home. Beat 1 is loudest, beat 3 a little less, and beats 2 and 4 are softer, which makes a slow march instead of a metronome. Rolls are only ever fills: from beat 3, at the end of about half the 4-bar phrases and most 8-bar ones, where the longer truck roll is favoured. A roll takes over the kettle until the bar line, then the downbeat lands on a fresh hit.
 
-**Horns (note): the loose figure.** A two-bar pattern of eighths, each with a 30–50% chance of sounding. The first bar is sparse and the second busier, so figures lean towards the next downbeat. Beat 1 of the first bar stays empty to leave room for a sting. Because the pattern is fixed and only the chances vary, figures sound related without repeating.
+**Horns (note): the loose figure.** A two-bar pattern of eighths, each with a 30–50% chance of sounding. The first bar is sparse and the second busier, so figures lean towards the next downbeat. Beat 1 of the first bar stays empty to leave room for a sting. Because the pattern is fixed and only the chances vary, figures sound related without repeating. A new horn cuts off the last, as one player would.
 
 **Stings: the melody.** On bar or two-bar downbeats, over a four-bar cycle, cutting each other off. A sting asks and the horns answer. The last bar of the cycle often rests, because two unrelated melodies in a row sound like a mistake and a gap sounds like phrasing.
 
@@ -92,20 +92,20 @@ The clips aren't tuned or tempo-matched, so the music can't lean on harmony. It 
 
 | Section | Bars | What plays |
 | --- | --- | --- |
-| Leader | 8 | Kettle and scratches |
-| Titles | 8 | Horns join |
+| Leader | 4 | Kettle and scratches |
+| Titles | 4 | Horns join |
 | Feature | 16 | Stings join, sometimes a voice |
 | Interlude | 8 | No kettle: voices and stings, perhaps horns |
 | Climax | 16 | Everything |
 | Reel change | 8 | Kettle and scratches, perhaps horns or a voice |
 
-At 94 bpm that is 64 bars, or about 2 minutes 37 seconds.
+At 98 bpm that is 56 bars, or about 2 minutes 17 seconds.
 
 **Tempo and swing.** 98 bpm, straight. Three measurements point there:
 
 - Both horn clips are double notes, about 0.305 s apart. That is an eighth note at 98 bpm, so the second note lands on the grid too.
 - The four kettle hits sound for 0.42–0.60 s. A quarter note is 0.61 s, so each clears just before the next.
-- Stings sound for 0.93–1.57 s, 1.26 s in the middle. A half note is 1.22 s.
+- Stings sound for 0.87–2.79 s, 1.29 s in the middle. A half note is 1.22 s, and the longest, `sting-spy-guitar-two`, runs a little over a bar.
 
 The rolls run longer than their fill: the truck roll lasts 1.39 s, a little over two beats, so from beat 3 it spills slightly into the downbeat. Swing would pull the horns' second notes off the grid, so the first song leaves it out.
 
@@ -113,7 +113,7 @@ The rolls run longer than their fill: the truck roll lasts 1.39 s, a little over
 
 Songs are JSON files in `songs/`. A step is a sixteenth note, 16 to a bar, counted from 0. A quarter note is every 4 steps and an eighth every 2.
 
-This shortened example shows every feature. The full sketch, `src/sequencer/sketch.fixture.json`, uses invented clip ids and is what the tests play.
+This shortened example shows every feature. The first song is `songs/retropolis.json`. The sketch in `src/sequencer/sketch.fixture.json` uses invented clip ids and is for tests.
 
 ```json
 {
@@ -158,7 +158,7 @@ This shortened example shows every feature. The full sketch, `src/sequencer/sket
 **From Coyote, unchanged**
 
 - `bars`: a channel's pattern length. Default 1.
-- `pool`: clip ids, `null` for a rest, or `{ "clip": id, "weight": n }`. The first entry plays first.
+- `pool`: clip ids, `null` for a rest, or `{ "clip": id, "weight": n }`. The first entry plays first. New here: `"sting:*"` stands for every sting the pool doesn't already name, so new footage joins by itself. Kettles are named one by one, because hits and rolls share a category.
 - `varyEveryBars` (default 4) and `varyChance` (default 0.5): how often a slot may swap clip, and how likely it is to. Swaps fall on bar lines and never pick the clip just played.
 - `choke`: a new hit cuts off the channel's previous clip.
 - `gain`: the channel's volume.
@@ -187,12 +187,12 @@ The audio clock is the only clock. Pictures follow it.
 
 **Starting a hit**
 
-1. The sequencer reports a hit about 120 ms ahead.
+1. The sequencer reports a hit 1.5 s ahead, and it borrows a video element.
 2. The sound is scheduled on the audio clock, starting `onset` seconds into the buffer.
 3. A video element already paused at `onset` starts slightly early, to allow for the time `play()` takes. How early is learned from how each hit turns out.
 4. The picture isn't drawn until the sound is heard, allowing for the device's output delay.
 
-A clip can overlap itself, so each needs a spare element. Elements are reused, and go back to `onset` when they finish. Each one is played for a moment while loading, because some phones won't decode a frame until a video has played.
+Browsers limit how many video elements a page may hold, to about 40 on some phones. So there are at most 16, shared by all the footage. A hit takes one that already holds its clip if it can, or else loads the clip into the one idle longest. That is why hits are reported so early. Each clip is played for a moment as it loads, because some phones won't decode a frame until a video has played.
 
 **Correcting drift.** On every video frame, compare the picture's position with where the audio clock says it should be. `requestVideoFrameCallback` reports the exact frame on show; `currentTime` is the fallback.
 
@@ -212,7 +212,17 @@ In headless Chromium at 60 Hz, every frame on screen was within about 45 ms of i
 
 **Voice limit.** At most 4 clips at once. A fifth removes the oldest clip that has passed its `fadeStart`, or the oldest of all if none has. Removal is a very short fade of sound and picture, so it doesn't click. The same short fade finishes any clip whose `tail` is above 0.
 
-A simulation of the sketch song over 3,200 bars, using the average measured length for each category, never went over 4. The screen was black 19% of the time and showed one clip 51%, two 25% and three or more 5%. The clips are shorter than first expected, so the limit is a safety net and the greater risk is a picture that feels empty.
+In simulated runs of the first song, more than 4 clips are due under 1% of the time. The screen is black about 17% of the time and shows one clip 48%, two 29% and three or more 6%.
+
+**The page.** A title card waits for a press, then there is nothing but film. Moving the mouse or tapping brings up pause, new run and full screen for a few seconds. Keys: space, R and F. The seed is in the address, so a run can be kept or shared.
+
+| Address | Effect |
+| --- | --- |
+| `?seed=1234` | Replays a run |
+| `?blend=lighten` | Changes the blend |
+| `?greys` | Leaves each clip's black as it is |
+| `?sync` | Shows how well picture and sound agree |
+| `?bench` | Opens the test bench |
 
 ## Phases
 
@@ -228,9 +238,10 @@ Later, perhaps: per-clip pitch shift, more songs, recording a run to video.
 ## Open questions
 
 - [x] **Should kettle hits ring over each other, or cut each other off?** Neither: at 98 bpm each hit ends before the next.
-- [ ] **Is one clip on screen at a time enough?** If it feels empty in step 4, the picture could fade more slowly than the sound, holding its last frame, or the horns and stings could play more often.
-- [ ] **Can a pool name a whole category?** An entry such as `"note:*"` would let new footage join a song without editing it. Recommended before step 4.
-- [ ] **Screen or lighten?** Decide by eye in step 3.
-- [ ] **What does the page show besides film?** A start click is unavoidable, because browsers block sound until then. A title card in the style of a silent film would suit. Is there any caption after that?
+- [ ] **Is one clip on screen at a time enough?** If it feels empty, the picture could fade more slowly than the sound, holding its last frame, or the horns and stings could play more often.
+- [x] **Can a pool name a whole category?** Yes, as `"note:*"`.
+- [x] **How much footage can one page hold?** Video elements no longer limit it. Every clip is still downloaded at the start, about 8 MB for 32, so a much larger library should load in the background.
+- [ ] **Screen or lighten?** Screen for now.
+- [ ] **Should the title card have more of a silent-film look?** It is plain type for now.
 - [x] **Where are the clips from?** The first 19 all come from the Prelinger Archives on the Internet Archive, marked Public Domain there (Kirk, December 2026). Which film each came from isn't recorded.
 - [ ] **Where will it live?** A `workers.dev` address, or a domain of its own?

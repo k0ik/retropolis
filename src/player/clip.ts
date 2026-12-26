@@ -28,11 +28,8 @@ export function clipLength({ measured, adjust }: ManifestClip): number {
   return measured.end - (adjust.onset ?? measured.onset);
 }
 
-/** Fetch a clip once, for both its sound and its picture. */
-export async function loadClip(ctx: BaseAudioContext, clip: ManifestClip, src: string): Promise<LoadedClip> {
-  const response = await fetch(src);
-  if (!response.ok) throw new Error(`${response.status} fetching ${clip.file}`);
-  const bytes = await response.arrayBuffer();
+/** Decode a clip's sound and make its picture ready. Uses up `bytes`, the clip's file. */
+export async function loadClip(ctx: BaseAudioContext, clip: ManifestClip, bytes: ArrayBuffer): Promise<LoadedClip> {
   const url = URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }));
   const buffer = await ctx.decodeAudioData(bytes); // takes the bytes, so the blob comes first
   const { measured, adjust } = clip;

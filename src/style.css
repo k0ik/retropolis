@@ -8,6 +8,10 @@ body {
   overflow: hidden;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 #screen {
   display: block;
   width: 100vw;
@@ -36,17 +40,51 @@ body {
   color: #aaa;
 }
 
-#bench {
+.panel {
   position: fixed;
   inset: auto 0 0;
-  display: grid;
-  gap: 10px;
   padding: 12px max(16px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-bottom));
   background: rgb(0 0 0 / 0.75);
 }
 
-#bench[hidden] {
-  display: none;
+#controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+#controls button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background: #161616;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+#controls button:hover {
+  border-color: #999;
+}
+
+#controls span {
+  color: #aaa;
+}
+
+:focus-visible {
+  outline: 2px solid #eee;
+  outline-offset: 2px;
+}
+
+.idle {
+  cursor: none;
+}
+
+#bench {
+  display: grid;
+  gap: 10px;
 }
 
 #layers {

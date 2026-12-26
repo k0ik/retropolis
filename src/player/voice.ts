@@ -16,7 +16,8 @@ export class Voice {
   readonly fadeTime: number;
   readonly film: Film | undefined;
   private started = false;
-  private cutTime = Infinity;
+  /** When it was cut short, if it was. */
+  cutTime = Infinity;
   private cutFade = 0;
   private readonly source: AudioBufferSourceNode;
   private readonly gain: GainNode;
@@ -44,9 +45,13 @@ export class Voice {
 
   /** Call every frame. Starts the picture just early enough to be moving on time. */
   update(ctx: AudioContext, heard: number, lead: Lead): void {
-    if (this.started || heard < this.startTime - lead.seconds) return;
+    if (this.started || !this.film?.ready || heard < this.startTime - lead.seconds) return;
     this.started = true;
-    this.film?.play(ctx, this.startTime, lead);
+    this.film.play(ctx, this.startTime, lead);
+  }
+
+  hold(held: boolean): void {
+    if (this.started) this.film?.hold(held);
   }
 
   /** How strongly to show the picture at a heard time, 0–1. */
@@ -58,9 +63,14 @@ export class Voice {
     return Math.max(0, level);
   }
 
-  /** Cut it off at `when` with a short fade of sound and picture. */
+  /** Cut it off at `when` with a short fade of sound and picture, or drop it if it hasn't begun. */
   cut(when: number, fade = 0.06): void {
-    const at = Math.max(when, this.startTime);
+    if (when <= this.startTime) {
+      this.cutTime = this.endTime = -Infinity;
+      this.source.stop();
+      return;
+    }
+    const at = when;
     if (at + fade >= this.endTime) return;
     this.cutTime = at;
     this.cutFade = fade;
@@ -75,6 +85,6 @@ export class Voice {
   release(): void {
     this.source.disconnect();
     this.gain.disconnect();
-    void this.film?.rewind();
+    this.film?.release();
   }
 }

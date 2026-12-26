@@ -9,7 +9,14 @@ export function clipById(id: string): ManifestClip | undefined {
   return clips.find((c) => c.id === id);
 }
 
-export function clipUrl(clip: ManifestClip): string {
+/** Fetch a clip's file. */
+export async function fetchClip(clip: ManifestClip): Promise<ArrayBuffer> {
+  const response = await fetch(clipUrl(clip));
+  if (!response.ok) throw new Error(`${response.status} fetching ${clip.file}`);
+  return response.arrayBuffer();
+}
+
+function clipUrl(clip: ManifestClip): string {
   const url = urls[`/footage/${clip.file}`];
   if (!url) throw new Error(`${clip.file} is in the manifest but not in footage/. Run npm run inventory.`);
   return url;

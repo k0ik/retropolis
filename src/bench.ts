@@ -1,11 +1,11 @@
-import { clipById, clips, clipUrl } from './clips/library';
-import { loadClip, type Blend, type LoadedClip, type Player, type Voice } from './player';
+import { clipById, clips, fetchClip } from './clips/library';
+import { loadClip, NOTICE, SyncMeter, type Blend, type LoadedClip, type Player, type Voice } from './player';
 
 /**
  * The test bench: loops up to three clips over one bar, each starting on its
  * own beat, to judge sync and blending by eye and ear.
  *
- * ?layers=a,b,c picks the clips (leave one empty for none), ?blend=lighten
+ * Open it with ?bench. ?layers=a,b,c picks the clips (leave one empty for none), ?blend=lighten
  * the blend, and ?metronome adds a click on every beat.
  */
 
@@ -14,7 +14,6 @@ const BEATS_PER_BAR = 4;
 /** The beat each layer starts on, counted from 0. */
 const LAYER_BEATS = [0, 1, 2];
 const DEFAULT_LAYERS = ['sting-pondering-reeds', 'perc-kettle-3', 'sting-trumpet-moose'];
-const HITS_MEASURED = 20;
 
 export async function startBench(player: Player): Promise<void> {
   const { ctx, screen } = player;
@@ -26,16 +25,15 @@ export async function startBench(player: Player): Promise<void> {
   const metronome = control<HTMLInputElement>('metronome');
   const output = control<HTMLOutputElement>('sync');
 
+  const meter = new SyncMeter();
+
   const loading = new Map<string, Promise<LoadedClip>>();
   const load = (id: string): Promise<LoadedClip> => {
     let p = loading.get(id);
     if (!p) {
       const clip = clipById(id);
       if (!clip) return Promise.reject(new Error(`there is no clip called "${id}"`));
-      p = loadClip(ctx, clip, clipUrl(clip)).then(async (loaded) => {
-        await player.prepare(loaded);
-        return loaded;
-      });
+      p = fetchClip(clip).then((bytes) => loadClip(ctx, clip, bytes));
       loading.set(id, p);
     }
     return p;
@@ -61,7 +59,7 @@ export async function startBench(player: Player): Promise<void> {
     const id = menus[i].value;
     const loaded = id ? await load(id) : undefined;
     if (menus[i].value === id) layers[i] = loaded; // unless changed again meanwhile
-    hits = [];
+    meter.reset();
   }
 
   blend.value = params.get('blend') === 'lighten' ? 'lighten' : 'screen';
@@ -77,15 +75,9 @@ export async function startBench(player: Player): Promise<void> {
 
   // ---- Sync readout ----
 
-  /** For each recent hit, the largest gap between picture and sound, in seconds. */
-  let hits: number[] = [];
   player.onDone = (voice: Voice) => {
-    if (document.hidden || !voice.film?.errors.length) return;
-    hits.push(Math.max(...voice.film.errors.map(Math.abs)));
-    hits = hits.slice(-HITS_MEASURED);
-    const sorted = [...hits].sort((a, b) => a - b);
-    const ms = (s: number) => Math.round(s * 1000);
-    output.value = `Picture and sound: usually within ${ms(sorted[sorted.length >> 1])} ms, at worst ${ms(sorted.at(-1)!)} ms, over ${hits.length} hits. Tap the picture to hide this.`;
+    meter.add(voice);
+    output.value = `${meter.summary()} Tap the picture to hide this.`;
   };
 
   // ---- Clock ----
@@ -103,13 +95,13 @@ export async function startBench(player: Player): Promise<void> {
     osc.stop(when + 0.05);
   };
 
-  const start = ctx.currentTime + 0.2;
+  const start = ctx.currentTime + 1;
   let beat = 0;
   const schedule = () => {
     player.tidy();
     if (ctx.state !== 'running' || document.hidden) return;
     const now = ctx.currentTime;
-    for (; start + beat * BEAT < now + 0.25; beat++) {
+    for (; start + beat * BEAT < now + NOTICE; beat++) {
       const when = start + beat * BEAT;
       if (when < now) continue; // passed while the page was hidden
       const inBar = beat % BEATS_PER_BAR;
