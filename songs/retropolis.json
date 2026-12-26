@@ -95,11 +95,12 @@
       "bars": 4,
       "gain": 0.7,
       "hold": true,
+      "cast": { "size": 1, "everyBars": 16, "offset": 8 },
       "varyEveryBars": 8,
       "slots": [
-        { "step": 0, "pool": ["perc-crash-car", "perc-crash-car-two"], "varyChance": 0.15 },
-        { "step": 36, "pool": ["perc-crash-car", "perc-crash-car-two"], "varyChance": 0.15, "chance": 0.5 },
-        { "step": 60, "pool": ["perc-crash-car", "perc-crash-car-two"], "varyChance": 0.15, "chance": 0.75 }
+        { "step": 0, "pool": ["perc-crash-car", "perc-crash-car-two", "perc-crash"], "varyChance": 0.06 },
+        { "step": 36, "pool": ["perc-crash-car", "perc-crash-car-two", "perc-crash"], "varyChance": 0.06, "chance": 0.5 },
+        { "step": 60, "pool": ["perc-crash-car", "perc-crash-car-two", "perc-crash"], "varyChance": 0.06, "chance": 0.75 }
       ]
     },
     {
@@ -108,14 +109,15 @@
       "gain": 0.6,
       "choke": true,
       "hold": true,
+      "cast": { "size": 2, "everyBars": 16 },
       "varyEveryBars": 8,
       "slots": [
-        { "step": 4, "pool": ["note:*"], "varyChance": 0.12, "chance": 0.7 },
-        { "step": 8, "pool": ["note:*"], "varyChance": 0.12, "chance": 0.5 },
-        { "step": 12, "pool": ["note:*"], "varyChance": 0.12, "chance": 0.8 },
-        { "step": 20, "pool": ["note:*"], "varyChance": 0.12, "chance": 0.75 },
-        { "step": 24, "pool": ["note:*"], "varyChance": 0.12, "chance": 0.6 },
-        { "step": 28, "pool": ["note:*"], "varyChance": 0.12, "chance": 0.9 }
+        { "step": 4, "pool": ["note:*"], "varyChance": 0.06, "chance": 0.7 },
+        { "step": 8, "pool": ["note:*"], "varyChance": 0.06, "chance": 0.5 },
+        { "step": 12, "pool": ["note:*"], "varyChance": 0.06, "chance": 0.8 },
+        { "step": 20, "pool": ["note:*"], "varyChance": 0.06, "chance": 0.75 },
+        { "step": 24, "pool": ["note:*"], "varyChance": 0.06, "chance": 0.6 },
+        { "step": 28, "pool": ["note:*"], "varyChance": 0.06, "chance": 0.9 }
       ]
     },
     {
@@ -124,10 +126,11 @@
       "group": "reply",
       "choke": true,
       "hold": true,
+      "cast": { "size": 2, "everyBars": 16, "offset": 4 },
       "varyEveryBars": 8,
       "slots": [
-        { "step": 24, "pool": ["vocal:*"], "varyChance": 0.2, "chance": 0.7 },
-        { "step": 48, "pool": ["vocal:*"], "varyChance": 0.2, "chance": 0.75 }
+        { "step": 24, "pool": ["vocal:*"], "varyChance": 0.06, "chance": 0.7 },
+        { "step": 48, "pool": ["vocal:*"], "varyChance": 0.06, "chance": 0.75 }
       ]
     },
     {
@@ -135,12 +138,13 @@
       "bars": 4,
       "gain": 0.8,
       "hold": true,
+      "cast": { "size": 3, "everyBars": 12 },
       "varyEveryBars": 8,
       "slots": [
-        { "step": 0, "pool": ["sting:*"], "varyChance": 0.15 },
-        { "step": 16, "pool": ["sting:*"], "varyChance": 0.15, "chance": 0.75 },
-        { "step": 32, "pool": ["sting:*"], "varyChance": 0.15 },
-        { "step": 48, "pool": ["sting:*"], "varyChance": 0.15, "chance": 0.75 }
+        { "step": 0, "pool": ["sting:*"], "varyChance": 0.06 },
+        { "step": 16, "pool": ["sting:*"], "varyChance": 0.06, "chance": 0.75 },
+        { "step": 32, "pool": ["sting:*"], "varyChance": 0.06 },
+        { "step": 48, "pool": ["sting:*"], "varyChance": 0.06, "chance": 0.75 }
       ]
     },
     {
@@ -149,10 +153,11 @@
       "gain": 0.6,
       "group": "reply",
       "hold": true,
+      "cast": { "size": 2, "everyBars": 16, "offset": 8 },
       "varyEveryBars": 8,
       "slots": [
-        { "step": 8, "pool": ["sting:*"], "varyChance": 0.2, "chance": 0.85 },
-        { "step": 24, "pool": ["sting:*"], "varyChance": 0.2, "chance": 0.95 }
+        { "step": 8, "pool": ["sting:*"], "varyChance": 0.06, "chance": 0.85 },
+        { "step": 24, "pool": ["sting:*"], "varyChance": 0.06, "chance": 0.95 }
       ]
     },
     {
@@ -168,10 +173,10 @@
   ],
   "sections": [
     { "name": "leader", "bars": 8, "channels": { "pops": 0, "car crashes": 0, "voices": 0, "stings": 0, "answers": 0 } },
-    { "name": "titles", "bars": 8, "channels": { "pops": 0.6, "voices": 0, "stings": 0 } },
-    { "name": "feature", "bars": 16, "channels": { "pops": 0.5 } },
+    { "name": "titles", "bars": 8, "channels": { "car crashes": 0.7, "pops": 0.4, "voices": 0, "stings": 0 } },
+    { "name": "feature", "bars": 16, "channels": { "car crashes": 0.6, "pops": 0.5 } },
     { "name": "interlude", "bars": 8, "channels": { "kick": 0, "snare": 0, "pops": 0, "car crashes": 0, "horns": 0.5 } },
-    { "name": "climax", "bars": 16, "channels": { "pops": 0.6 } },
-    { "name": "reel change", "bars": 8, "channels": { "pops": 0.25, "stings": 0, "voices": 0.6 } }
+    { "name": "climax", "bars": 16, "channels": { "car crashes": 0.7, "pops": 0.6 } },
+    { "name": "reel change", "bars": 8, "channels": { "car crashes": 0.4, "pops": 0, "stings": 0, "voices": 0.6 } }
   ]
 }

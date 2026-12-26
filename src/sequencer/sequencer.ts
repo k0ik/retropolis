@@ -30,6 +30,16 @@ interface RandomState {
   last: string | null;
 }
 
+interface CastState {
+  size: number;
+  everyBars: number;
+  offset: number;
+  /** Clips playing now, the one that has been on longest first. */
+  on: string[];
+  /** Clips waiting, the one that has been away longest first. */
+  off: string[];
+}
+
 interface ChannelState {
   def: ChannelDef;
   index: number;
@@ -41,6 +51,7 @@ interface ChannelState {
   /** Fill slots, longest phrase first, so an 8-bar fill beats a 4-bar one. */
   fills: FillState[];
   random?: RandomState;
+  cast?: CastState;
   /** Whether the current section has this channel in. */
   active: boolean;
   /** Phrase length of the fill that has taken over this bar, or 0. */
@@ -204,6 +215,7 @@ export class Sequencer {
       fills.push(fill);
       return fill;
     });
+    const all = [...new Set(slots.flatMap((s) => s.pool.filter((c) => c.weight > 0).map((c) => c.clip)))];
     fills.sort((a, b) => b.every - a.every);
     return {
       def,
@@ -218,6 +230,13 @@ export class Sequencer {
         chancePerBar: def.random.chancePerBar,
         gain: def.random.gain ?? 1,
         last: null,
+      },
+      cast: def.cast && {
+        size: Math.max(1, def.cast.size),
+        everyBars: Math.max(1, def.cast.everyBars),
+        offset: def.cast.offset ?? 0,
+        on: [],
+        off: all.filter((clip) => clip !== null),
       },
       active: true,
       fillPlaying: 0,
@@ -266,8 +285,10 @@ export class Sequencer {
       this.section = (this.section + 1) % sections.length;
       this.enterSection(sections[this.section], bar, time);
     }
-    if (bar > 0) this.vary(bar, time);
-    else this.drawHeld();
+    if (bar > 0) {
+      this.changeCasts(bar, time);
+      this.vary(bar, time);
+    } else this.drawHeld();
     this.planDrops(time);
   }
 
@@ -333,13 +354,45 @@ export class Sequencer {
     return true;
   }
 
-  /** Choose the opening pattern of every channel that holds. */
+  /** Choose the opening pattern of every channel that holds or has a cast. */
   private drawHeld(): void {
     for (const ch of this.channels) {
+      const { cast } = ch;
+      if (cast) {
+        while (cast.on.length < cast.size && cast.off.length) {
+          cast.on.push(...cast.off.splice(Math.floor(this.rng() * cast.off.length), 1));
+        }
+        // Shuffle those waiting, so runs don't bring them on in the song's order.
+        for (let i = cast.off.length - 1; i > 0; i--) {
+          const j = Math.floor(this.rng() * (i + 1));
+          [cast.off[i], cast.off[j]] = [cast.off[j], cast.off[i]];
+        }
+        ch.slots.forEach((slot, i) => (slot.current = cast.on[i % cast.on.length] ?? null));
+      }
       if (!ch.def.hold) continue;
       for (const slot of ch.slots) {
-        slot.current = this.pick(slot.pool) ?? null;
+        if (!cast) slot.current = this.pick(slot.pool) ?? null;
         slot.sounding = this.roll(slot.chance);
+      }
+    }
+  }
+
+  /** Send off the clip that has been on longest, and bring back one that has been away a while. */
+  private changeCasts(bar: number, time: number): void {
+    for (const ch of this.channels) {
+      const { cast } = ch;
+      if (!cast || bar <= cast.offset || (bar - cast.offset) % cast.everyBars !== 0 || !cast.off.length) continue;
+      const from = cast.on.shift()!;
+      const [to] = cast.off.splice(Math.floor(this.rng() * Math.ceil(cast.off.length / 2)), 1);
+      cast.on.push(to);
+      cast.off.push(from);
+      let taken = ch.slots.filter((s) => s.current === from);
+      // If it wasn't being heard, the newcomer takes another step, so that it is.
+      const heard = ch.slots.filter((s) => s.sounding);
+      if (!taken.some((s) => s.sounding) && heard.length) taken = [...taken, heard[Math.floor(this.rng() * heard.length)]];
+      for (const slot of taken) {
+        this.opts.onSwap?.({ type: 'swap', time, bar, channel: ch.def.name, slot: slot.index, from: slot.current, to });
+        slot.current = to;
       }
     }
   }
@@ -350,7 +403,7 @@ export class Sequencer {
       for (const slot of ch.slots) {
         if (this.rng() >= slot.varyChance) continue;
         if (ch.def.hold) slot.sounding = this.roll(slot.chance);
-        const next = this.pick(slot.pool, slot.current);
+        const next = this.pick(ch.cast ? ch.cast.on.map((clip) => ({ clip, weight: 1 })) : slot.pool, slot.current);
         if (next === undefined) continue;
         const from = slot.current;
         slot.current = next;

@@ -30,10 +30,10 @@
       "file": "note - beer chord.mp4",
       "category": "note",
       "source": {
-        "collection": "",
+        "collection": "Prelinger Archives, Internet Archive",
         "title": "",
         "url": "",
-        "licence": ""
+        "licence": "public-domain"
       },
       "measured": {
         "duration": 0.32,
@@ -47,6 +47,56 @@
         "peak": -15.8,
         "black": 0.098,
         "tail": 0.033
+      },
+      "adjust": {}
+    },
+    {
+      "id": "note-beer-horn",
+      "file": "note - beer horn.mp4",
+      "category": "note",
+      "source": {
+        "collection": "Prelinger Archives, Internet Archive",
+        "title": "",
+        "url": "",
+        "licence": "public-domain"
+      },
+      "measured": {
+        "duration": 1.45,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0.02,
+        "fadeStart": 1.368,
+        "end": 1.435,
+        "loudness": -36.4,
+        "peak": -27.1,
+        "black": 0.157,
+        "tail": 0.228
+      },
+      "adjust": {}
+    },
+    {
+      "id": "note-car-ooh",
+      "file": "note - car ooh.mp4",
+      "category": "note",
+      "source": {
+        "collection": "Prelinger Archives, Internet Archive",
+        "title": "",
+        "url": "",
+        "licence": "public-domain"
+      },
+      "measured": {
+        "duration": 0.512,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0,
+        "fadeStart": 0.35,
+        "end": 0.501,
+        "loudness": -29.2,
+        "peak": -17.5,
+        "black": 0.02,
+        "tail": 0.032
       },
       "adjust": {}
     },
@@ -155,10 +205,10 @@
       "file": "perc - cork pop.mp4",
       "category": "perc",
       "source": {
-        "collection": "",
+        "collection": "Prelinger Archives, Internet Archive",
         "title": "",
         "url": "",
-        "licence": ""
+        "licence": "public-domain"
       },
       "measured": {
         "duration": 0.917,
@@ -176,14 +226,39 @@
       "adjust": {}
     },
     {
+      "id": "perc-crash",
+      "file": "perc - crash.mp4",
+      "category": "perc",
+      "source": {
+        "collection": "Prelinger Archives, Internet Archive",
+        "title": "",
+        "url": "",
+        "licence": "public-domain"
+      },
+      "measured": {
+        "duration": 1.856,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0,
+        "fadeStart": 1.49,
+        "end": 1.705,
+        "loudness": -30.7,
+        "peak": -16,
+        "black": 0.106,
+        "tail": 0
+      },
+      "adjust": {}
+    },
+    {
       "id": "perc-crash-car",
       "file": "perc - crash car.mp4",
       "category": "perc",
       "source": {
-        "collection": "",
+        "collection": "Prelinger Archives, Internet Archive",
         "title": "",
         "url": "",
-        "licence": ""
+        "licence": "public-domain"
       },
       "measured": {
         "duration": 0.853,
@@ -205,10 +280,10 @@
       "file": "perc - crash car two.mp4",
       "category": "perc",
       "source": {
-        "collection": "",
+        "collection": "Prelinger Archives, Internet Archive",
         "title": "",
         "url": "",
-        "licence": ""
+        "licence": "public-domain"
       },
       "measured": {
         "duration": 0.618,
@@ -511,10 +586,10 @@
       "file": "sting - bubble up horns.mp4",
       "category": "sting",
       "source": {
-        "collection": "",
+        "collection": "Prelinger Archives, Internet Archive",
         "title": "",
         "url": "",
-        "licence": ""
+        "licence": "public-domain"
       },
       "measured": {
         "duration": 2.837,
@@ -557,6 +632,81 @@
       "adjust": {}
     },
     {
+      "id": "sting-chatty-horn",
+      "file": "sting - chatty horn.mp4",
+      "category": "sting",
+      "source": {
+        "collection": "Prelinger Archives, Internet Archive",
+        "title": "",
+        "url": "",
+        "licence": "public-domain"
+      },
+      "measured": {
+        "duration": 2.944,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0.035,
+        "fadeStart": 2.269,
+        "end": 2.836,
+        "loudness": -31.7,
+        "peak": -21.2,
+        "black": 0.024,
+        "tail": 0
+      },
+      "adjust": {}
+    },
+    {
+      "id": "sting-crossroad-horns-2",
+      "file": "sting - crossroad horns 2.mp4",
+      "category": "sting",
+      "source": {
+        "collection": "Prelinger Archives, Internet Archive",
+        "title": "",
+        "url": "",
+        "licence": "public-domain"
+      },
+      "measured": {
+        "duration": 1.386,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0,
+        "fadeStart": 1.301,
+        "end": 1.368,
+        "loudness": -27.8,
+        "peak": -16.7,
+        "black": 0.106,
+        "tail": 0.072
+      },
+      "adjust": {}
+    },
+    {
+      "id": "sting-crossroad-keys",
+      "file": "sting - crossroad keys.mp4",
+      "category": "sting",
+      "source": {
+        "collection": "Prelinger Archives, Internet Archive",
+        "title": "",
+        "url": "",
+        "licence": "public-domain"
+      },
+      "measured": {
+        "duration": 1.28,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0.015,
+        "fadeStart": 1.13,
+        "end": 1.268,
+        "loudness": -29.6,
+        "peak": -17.5,
+        "black": 0.027,
+        "tail": 0.03
+      },
+      "adjust": {}
+    },
+    {
       "id": "sting-death-horns",
       "file": "sting - death horns.mp4",
       "category": "sting",
@@ -578,6 +728,31 @@
         "peak": -18.2,
         "black": 0.02,
         "tail": 0
+      },
+      "adjust": {}
+    },
+    {
+      "id": "sting-engine-beat",
+      "file": "sting - engine beat.mp4",
+      "category": "sting",
+      "source": {
+        "collection": "Prelinger Archives, Internet Archive",
+        "title": "",
+        "url": "",
+        "licence": "public-domain"
+      },
+      "measured": {
+        "duration": 1.856,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0,
+        "fadeStart": 1.625,
+        "end": 1.802,
+        "loudness": -30.7,
+        "peak": -17.7,
+        "black": 0.027,
+        "tail": 0.005
       },
       "adjust": {}
     },
@@ -882,6 +1057,81 @@
       "adjust": {}
     },
     {
+      "id": "sting-stop-horn-stab",
+      "file": "sting - stop horn stab.mp4",
+      "category": "sting",
+      "source": {
+        "collection": "Prelinger Archives, Internet Archive",
+        "title": "",
+        "url": "",
+        "licence": "public-domain"
+      },
+      "measured": {
+        "duration": 0.576,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0,
+        "fadeStart": 0.501,
+        "end": 0.567,
+        "loudness": -29.3,
+        "peak": -17.1,
+        "black": 0.125,
+        "tail": 0.121
+      },
+      "adjust": {}
+    },
+    {
+      "id": "sting-stop-sign-horns",
+      "file": "sting - stop sign horns.mp4",
+      "category": "sting",
+      "source": {
+        "collection": "Prelinger Archives, Internet Archive",
+        "title": "",
+        "url": "",
+        "licence": "public-domain"
+      },
+      "measured": {
+        "duration": 1.749,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0.015,
+        "fadeStart": 1.665,
+        "end": 1.735,
+        "loudness": -32.5,
+        "peak": -19.1,
+        "black": 0.129,
+        "tail": 0.017
+      },
+      "adjust": {}
+    },
+    {
+      "id": "sting-stop-sign-horns-two",
+      "file": "sting - stop sign horns two.mp4",
+      "category": "sting",
+      "source": {
+        "collection": "Prelinger Archives, Internet Archive",
+        "title": "",
+        "url": "",
+        "licence": "public-domain"
+      },
+      "measured": {
+        "duration": 1.45,
+        "width": 640,
+        "height": 480,
+        "fps": 29.97,
+        "onset": 0,
+        "fadeStart": 1.37,
+        "end": 1.435,
+        "loudness": -28.8,
+        "peak": -17.5,
+        "black": 0.122,
+        "tail": 0.126
+      },
+      "adjust": {}
+    },
+    {
       "id": "sting-surprised-strings",
       "file": "sting - surprised strings.mp4",
       "category": "sting",
@@ -1111,10 +1361,10 @@
       "file": "vocal - children of god two.mp4",
       "category": "vocal",
       "source": {
-        "collection": "",
+        "collection": "Prelinger Archives, Internet Archive",
         "title": "",
         "url": "",
-        "licence": ""
+        "licence": "public-domain"
       },
       "measured": {
         "duration": 1.514,
@@ -1236,10 +1486,10 @@
       "file": "vocal - peculiar fluid.mp4",
       "category": "vocal",
       "source": {
-        "collection": "",
+        "collection": "Prelinger Archives, Internet Archive",
         "title": "",
         "url": "",
-        "licence": ""
+        "licence": "public-domain"
       },
       "measured": {
         "duration": 1.472,

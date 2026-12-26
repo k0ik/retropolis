@@ -25,6 +25,16 @@ export interface SlotDef {
   fillEvery?: number;
 }
 
+/** Clips taking turns, so each is heard for a while and then goes away for a while. */
+export interface CastDef {
+  /** How many clips are on at once. */
+  size: number;
+  /** Bars between changes. The clip that has been on longest leaves, so each stays `size` × `everyBars` bars. */
+  everyBars: number;
+  /** Bars to shift the changes by, so channels don't all change together. Default 0. */
+  offset?: number;
+}
+
 /** Drops at a random moment in the bar, off the grid. */
 export interface RandomDef {
   /** A clip is picked afresh for every drop. */
@@ -58,6 +68,12 @@ export interface ChannelDef {
    * when it varies. Default false: `chance` is rolled every time round.
    */
   hold?: boolean;
+  /**
+   * Play only a few of the channel's clips at a time, in turns. All its slots
+   * share the cast, which is drawn evenly from their pools. A newcomer takes
+   * over the steps of the clip it replaces, so the rhythm carries on.
+   */
+  cast?: CastDef;
   /** Leave the channel out altogether, while keeping it in the song. Default false. */
   mute?: boolean;
   /** Off-grid drops, as well as any slots. */
