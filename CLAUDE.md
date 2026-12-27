@@ -18,6 +18,7 @@ A browser piece that plays vintage film clips as the notes of a randomised step 
 - `songs/`: song JSON
 - `src/sequencer/`: the song clock. Pure logic: no audio, DOM or footage.
 - `src/player/`: plays and draws clips in sync. `Player` is the way in.
+- `src/player/silence.ts`: copies a clip without its sound track, for the picture to play from
 - `src/player/drums.ts`: the synthesised kick and snare, until there is footage for them
 - `src/clips/library.ts`: finds clips and their files
 - `src/song.ts`: the song page. `src/songPlayer.ts` joins the sequencer to the player.

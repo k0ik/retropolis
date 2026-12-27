@@ -20,12 +20,13 @@ button.addEventListener('click', async () => {
   hint.textContent = 'Loading…';
   try {
     const ctx = new AudioContext({ latencyHint: 'interactive' });
-    await ctx.resume();
     const screen = new Screen(document.getElementById('screen') as HTMLCanvasElement);
     const blend: Blend = params.get('blend') === 'lighten' ? 'lighten' : 'screen';
     screen.blend = blend;
     screen.deepBlack = !params.has('greys');
     const player = new Player(ctx, screen);
+    player.unlock();
+    await ctx.resume();
     if (bench) await startBench(player);
     else await startSong(player, (done, total) => (hint.textContent = `Loading ${done} of ${total}`));
     button.remove();
