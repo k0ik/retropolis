@@ -1,4 +1,5 @@
 import type { ManifestClip } from '../clips/manifest';
+import { silence } from './silence';
 
 /** Loudness every clip is brought to, in LUFS, before the song's own mix. */
 const TARGET_LUFS = -18;
@@ -9,7 +10,7 @@ const PEAK_CEILING = -1;
 export interface LoadedClip {
   clip: ManifestClip;
   buffer: AudioBuffer;
-  /** Local URL of the film, so seeking never touches the network. */
+  /** Local URL of the film without its sound, so seeking never touches the network. */
   url: string;
   onset: number;
   fadeStart: number;
@@ -30,7 +31,7 @@ export function clipLength({ measured, adjust }: ManifestClip): number {
 
 /** Decode a clip's sound and make its picture ready. Uses up `bytes`, the clip's file. */
 export async function loadClip(ctx: BaseAudioContext, clip: ManifestClip, bytes: ArrayBuffer): Promise<LoadedClip> {
-  const url = URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }));
+  const url = URL.createObjectURL(new Blob([silence(bytes)], { type: 'video/mp4' }));
   const buffer = await ctx.decodeAudioData(bytes); // takes the bytes, so the blob comes first
   const { measured, adjust } = clip;
   return {

@@ -40,6 +40,11 @@ export class Player {
     this.out.connect(limiter).connect(ctx.destination);
   }
 
+  /** Call during the click or tap that starts the page, before waiting for anything. */
+  unlock(): void {
+    this.films.unlock();
+  }
+
   /** Play a clip with its onset at `when` on the audio clock. Its film loads meanwhile, so give it NOTICE. */
   fire(loaded: LoadedClip, when: number, level = 1): Voice {
     makeWay(this.voices, when)?.cut(when);

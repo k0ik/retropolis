@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { ManifestClip, Measured } from '../clips/manifest';
 import { clipGain, clipLength } from './clip';
 import { place } from './fit';
-import { correction, Lead } from './sync';
+import { correction, Lead, Steering } from './sync';
 
 const clip = (measured: Partial<Measured>, adjust = {}): ManifestClip => ({
   id: 'x',
@@ -33,9 +33,36 @@ describe('clip volume and length', () => {
 describe('sync', () => {
   it('leaves small errors, nudges middling ones and seeks past big ones', () => {
     expect(correction(0.03)).toEqual({ action: 'none' });
-    expect(correction(0.5)).toEqual({ action: 'seek' });
-    expect(correction(0.1)).toMatchObject({ action: 'nudge', rate: 0.6 }); // ahead: slow down
+    expect(correction(0.6)).toEqual({ action: 'seek' });
+    expect(correction(0.1)).toMatchObject({ action: 'nudge', rate: 0.6, seconds: 0.25 }); // ahead: slow down
     expect(correction(-0.1)).toMatchObject({ action: 'nudge', rate: 1.4 }); // behind: speed up
+  });
+
+  it('never runs a picture faster than double or slower than half speed', () => {
+    expect(correction(-0.5)).toEqual({ action: 'nudge', rate: 2, seconds: 0.5 });
+    expect(correction(0.5)).toEqual({ action: 'nudge', rate: 0.5, seconds: 1 });
+  });
+
+  it('corrects once, then waits to see the effect', () => {
+    const s = new Steering();
+    expect(s.steer(-0.3, 0)).toEqual({ rate: 2 });
+    expect(s.steer(-0.2, 0.1)).toEqual({}); // still catching up
+    expect(s.steer(0, 0.31)).toEqual({ rate: 1 });
+    expect(s.steer(-0.1, 0.35)).toEqual({}); // settling
+    expect(s.steer(0.01, 0.5)).toEqual({});
+  });
+
+  it('jumps once at most, then only changes speed', () => {
+    const s = new Steering();
+    expect(s.steer(-1, 0)).toEqual({ seek: true });
+    expect(s.steer(-1, 0.05)).toEqual({});
+    expect(s.steer(-0.6, 0.3)).toEqual({ rate: 2 });
+  });
+
+  it('learns how slowly a phone starts its films', () => {
+    const lead = new Lead();
+    for (let i = 0; i < 10; i++) lead.learn(lead.seconds - 0.3); // each takes 0.3 s to start
+    expect(lead.seconds).toBeCloseTo(0.3, 1);
   });
 
   it('learns to start earlier when pictures come late, and ignores stalls', () => {

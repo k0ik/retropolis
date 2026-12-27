@@ -229,8 +229,18 @@ Browsers limit how many video elements a page may hold, to about 40 on some phon
 | Error | Action |
 | --- | --- |
 | Under about one film frame (40 ms) | Leave it |
-| 40–150 ms | Nudge the playback rate until it closes |
-| Over 150 ms | Seek |
+| 40–500 ms | Change the playback rate once, for as long as it takes to close |
+| Over 500 ms | Seek, once per hit at most |
+
+Each correction is given time to work before the next. Kirk's phone played at about 6 frames a second, one clip at a time, when anything over 150 ms late was sought at once. The likely reason is that a phone takes longer than that to start or seek a film, so every seek caused another, and a film shows nothing while it seeks. Imitating slow starts and seeks in Chromium gave the same two symptoms.
+
+**Going easy on phones**
+
+- The films play from copies without their sound track, which phones treat more strictly. The files in `footage/` aren't touched.
+- Every video element is made during the tap that starts the page, because a phone in low power mode only plays videos a tap has reached.
+- A frame is copied to the graphics chip once, not on every screen refresh.
+- If a film has no frame to give, its last one stays up.
+- The canvas is at most 1600 pixels along its longer side.
 
 In headless Chromium at 60 Hz, every frame on screen was within about 45 ms of its sound, including with the processor slowed four times. That was measured with a test film whose frames can be told apart by their brightness. Real phones still need checking, and the test bench reports its own sync there. If `<video>` can't start tightly enough on them, the fallback is to decode frames with WebCodecs. Holding every frame in memory isn't an option: one 640×480 frame takes about 1.2 MB, so 19 clips of about 30 frames would need some 700 MB.
 
@@ -251,7 +261,7 @@ In simulated runs of the first song, more than 4 clips are due about 2% of the t
 | `?seed=1234` | Replays a run |
 | `?blend=lighten` | Changes the blend |
 | `?greys` | Leaves each clip's black as it is |
-| `?sync` | Shows how well picture and sound agree |
+| `?sync` | Shows how well picture and sound agree, the frame rate, and any pictures the browser refused or stopped |
 | `?bench` | Opens the test bench |
 
 ## Phases

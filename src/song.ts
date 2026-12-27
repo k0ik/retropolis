@@ -142,6 +142,7 @@ export async function startSong(player: Player, onProgress: (done: number, total
 
   const frame = (perf: number) => {
     player.frame(perf);
+    meter?.drew(perf);
     if (!controls.hidden) {
       const { section, bar } = run.position();
       const text = `Bar ${bar}, ${section}. Run ${run.seed}${meter ? `. ${meter.summary()}` : ''}`;
